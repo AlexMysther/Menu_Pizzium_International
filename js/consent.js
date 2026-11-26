@@ -26,6 +26,10 @@ const ConsentManager = (() => {
   ];
 
   let pendingOnChange = null;
+  // Al primo accesso il banner aspetta che il cliente abbia sistemato la
+  // lingua (avviso o pannello lingue), così lo legge già nella sua lingua
+  // e non si sovrappone all'aiuto per la lingua.
+  let bannerHeld = false;
   let scriptsState = 'idle'; // 'idle' | 'loading' | 'loaded'
   let onScriptsLoaded = [];
 
@@ -94,14 +98,23 @@ const ConsentManager = (() => {
   // every sold-out/recommended change. Loads Firebase immediately if
   // consent was already given in a previous visit; otherwise shows the
   // banner (declined or undecided = Firebase stays unloaded).
-  function initLiveMenu(onChange) {
+  function initLiveMenu(onChange, { holdBanner = false } = {}) {
     pendingOnChange = onChange;
+    bannerHeld = holdBanner;
     const choice = getChoice();
     if (choice === 'accepted') {
       activate();
-    } else if (choice === null) {
+    } else if (choice === null && !bannerHeld) {
       showBanner();
     }
+  }
+
+  // Mostra il banner trattenuto da initLiveMenu, se il cliente non ha
+  // ancora scelto.
+  function releaseBanner() {
+    if (!bannerHeld) return;
+    bannerHeld = false;
+    if (getChoice() === null) showBanner();
   }
 
   // Lets a visitor reopen the banner later (e.g. from a "privacy and
@@ -130,5 +143,5 @@ const ConsentManager = (() => {
 
   bindUI();
 
-  return { initLiveMenu, reopen, getChoice, refreshStatusUI };
+  return { initLiveMenu, releaseBanner, reopen, getChoice, refreshStatusUI };
 })();

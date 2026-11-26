@@ -277,6 +277,90 @@ html[dir="rtl"] .lang-sheet-head { padding: 8px 20px 4px 8px; }
 .lang-check { margin-inline-start: auto; flex-shrink: 0; }
 .lang-item .english + .lang-check { margin-inline-start: 0; }
 
+/* Piccolo avviso del primo accesso: non blocca e non scurisce niente,
+   sta sopra la barra in basso (la distanza la imposta il JS). */
+.lang-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  min-height: 48px;
+  padding-block: 0;
+  padding-inline: 14px 2px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  font-size: 14px;
+  line-height: 1.3;
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.lang-notice[hidden] { display: none; }
+.lang-notice.visible { opacity: 1; transform: translate(-50%, 0); }
+.lang-notice-globe { flex-shrink: 0; margin-inline-end: 8px; opacity: .9; }
+/* Testo e pulsanti possono andare a capo; la ✕ resta sempre sulla riga. */
+.lang-notice-body {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  padding-block: 2px;
+}
+.lang-notice-text { font-weight: 600; }
+.lang-notice-actions { display: inline-flex; align-items: center; }
+.lang-notice-sep { opacity: .55; padding-inline: 6px 0; }
+/* Se i pulsanti vanno sulla seconda riga, non devono iniziare con "·". */
+.lang-notice.wrapped .lang-notice-sep-first { display: none; }
+.lang-notice.wrapped .lang-notice-actions { flex-basis: 100%; margin-inline-start: -6px; }
+.lang-notice-alt { display: inline-flex; align-items: center; }
+.lang-notice-alt[hidden] { display: none; }
+.lang-notice-btn {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lang-notice-close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: #fff;
+  opacity: .8;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-notice { transition: none; transform: translate(-50%, 0); }
+}
+
+/* Focus visibile ma in tono col pannello (non il bordo nero di default). */
+.lang-suggestion:focus-visible, .lang-item:focus-visible, .lang-sheet-close:focus-visible {
+  outline: 3px solid rgba(193,39,45,.35);
+  outline-offset: 2px;
+}
+.lang-notice-btn:focus-visible, .lang-notice-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
 /* Sotto il pannello la pagina non deve scorrere (anche su iPhone). */
 html.sheet-open, html.sheet-open body { overflow: hidden; }
 

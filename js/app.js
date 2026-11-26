@@ -77,7 +77,13 @@ const el = {
   consentLearnMore: document.getElementById('consentLearnMore'),
   consentAccept: document.getElementById('consentAccept'),
   consentDecline: document.getElementById('consentDecline'),
-  privacyLink: document.getElementById('privacyLink')
+  privacyLink: document.getElementById('privacyLink'),
+  langNotice: document.getElementById('langNotice'),
+  langNoticeText: document.getElementById('langNoticeText'),
+  langNoticeChange: document.getElementById('langNoticeChange'),
+  langNoticeAltWrap: document.getElementById('langNoticeAltWrap'),
+  langNoticeAlt: document.getElementById('langNoticeAlt'),
+  langNoticeClose: document.getElementById('langNoticeClose')
 };
 
 async function init() {
@@ -87,6 +93,9 @@ async function init() {
   // turn one round trip of latency into two on every page load, which
   // is the dominant cost on a slow venue wifi/4G connection (the JSON
   // payloads themselves are only ~20KB total).
+  // Primo accesso = nessuna lingua salvata. Va letto prima di
+  // applyLanguage, che salva subito la lingua con cui si apre il menu.
+  const isFirstVisit = I18N.savedLangCode() === null;
   const guessCode = I18N.guessInitialLangCode();
   const needsOverride = guessCode !== I18N.FALLBACK_LANG;
 
@@ -121,6 +130,8 @@ async function init() {
   applyLanguage(initialLang, dict);
   bindEvents();
 
+  const help = firstVisitHelpMode(isFirstVisit);
+
   // Esauriti e consigliati arrivano in tempo reale su tutti i dispositivi
   // collegati (vedi js/live-menu.js). ConsentManager carica Firebase solo
   // dopo che il cliente ha accettato il banner di consenso (vedi
@@ -137,7 +148,42 @@ async function init() {
     }
     renderCategoryPills();
     renderMenuList();
-  });
+  }, { holdBanner: help !== 'none' });
+
+  // Mezzo secondo dopo che il menu è comparso: dietro all'aiuto il cliente
+  // vede già il menu e capisce di essere nel posto giusto.
+  if (help === 'panel') {
+    setTimeout(() => openLangPanel({ auto: true, onClosed: finishFirstVisitHelp }), 500);
+  } else if (help === 'notice') {
+    setTimeout(() => showLangNotice(finishFirstVisitHelp), 500);
+  }
+}
+
+// Cosa mostrare al primo accesso, in base alla prima lingua del telefono:
+// - italiano: niente, il menu è già giusto;
+// - inglese: il pannello, perché l'inglese lo usano tutti e non dice da
+//   dove viene il cliente (es. un tedesco col telefono in inglese);
+// - una lingua che non abbiamo: il pannello;
+// - un'altra lingua che abbiamo: il piccolo avviso.
+// L'aiuto si vede una volta sola: dal secondo accesso la lingua è salvata.
+function firstVisitHelpMode(isFirstVisit) {
+  if (!isFirstVisit) return 'none';
+  const primary = I18N.phoneLangCodes()[0];
+  if (!primary) return 'none';
+  const available = state.languages.map(l => l.code);
+  if (primary === 'en' || !available.includes(primary)) return 'panel';
+  if (state.currentLang === I18N.FALLBACK_LANG) return 'none';
+  return 'notice';
+}
+
+let firstVisitHelpDone = false;
+
+// Chiamata una volta sola, quando l'aiuto del primo accesso è finito
+// (lingua scelta, avviso o pannello chiusi, avviso sparito da solo).
+function finishFirstVisitHelp() {
+  if (firstVisitHelpDone) return;
+  firstVisitHelpDone = true;
+  ConsentManager.releaseBanner();
 }
 
 function recommendedItems() {
@@ -202,6 +248,7 @@ function renderStaticText() {
 // to a different number of lines per language.
 function syncBottomFixedHeight() {
   document.body.style.paddingBottom = el.bottomFixed.offsetHeight + 'px';
+  positionLangNotice();
 }
 
 function updatePizzaPromoBar() {
@@ -784,6 +831,16 @@ function prefersReducedMotion() {
 // chiuso, comunque sia stato chiuso.
 function openLangPanel({ auto = false, onClosed = null } = {}) {
   if (el.langSheet.open) return;
+  // Se l'avviso del primo accesso è ancora lì (da "Cambia" o dalla
+  // bandierina), lascia il posto al pannello: l'aiuto finisce quando si
+  // chiude il pannello.
+  if (notice.onDone) {
+    const done = notice.onDone;
+    notice.onDone = null;
+    const prev = onClosed;
+    onClosed = () => { if (prev) prev(); done(); };
+  }
+  hideLangNotice();
   closeGloss();
   closeInfoPanel();
   sheet.auto = auto;
@@ -836,6 +893,113 @@ function onLangSheetClosed() {
   sheet.onClosed = null;
   sheet.auto = false;
   if (cb) cb();
+}
+
+// Piccolo avviso del primo accesso ("Menü auf Deutsch · Ändern ✕").
+// Sparisce da solo dopo NOTICE_MS; il conto si ferma finché il dito (o il
+// mouse, o il focus) è sopra. Scorrere il menu non lo chiude.
+const NOTICE_MS = 4000;
+const notice = {
+  timer: null,
+  remaining: 0,
+  startedAt: 0,
+  hovered: false,
+  focused: false,
+  onDone: null
+};
+
+function positionLangNotice() {
+  el.langNotice.style.bottom = (el.bottomFixed.offsetHeight + 12) + 'px';
+  if (!el.langNotice.hidden) markLangNoticeWrap();
+}
+
+// La seconda lingua del telefono che abbiamo, offerta come scorciatoia.
+function noticeShortcutLang() {
+  const available = state.languages.map(l => l.code);
+  const code = I18N.phoneLangCodes().find(c => c !== state.currentLang && available.includes(c));
+  return code ? langByCode(code) : null;
+}
+
+function showLangNotice(onDone) {
+  notice.onDone = onDone;
+  const alt = noticeShortcutLang();
+  el.langNoticeAltWrap.hidden = !alt;
+  el.langNoticeClose.setAttribute('aria-label', tr('ui.close'));
+  positionLangNotice();
+  el.langNotice.hidden = false;
+  // Il testo si scrive dopo che l'avviso è visibile, così i lettori di
+  // schermo lo annunciano (role="status").
+  requestAnimationFrame(() => {
+    el.langNoticeText.textContent = tr('ui.langNotice');
+    el.langNoticeChange.textContent = tr('ui.langChange');
+    if (alt) {
+      el.langNoticeAlt.textContent = `${alt.nativeName}?`;
+      el.langNoticeAlt.lang = alt.code;
+      el.langNoticeAlt.dataset.code = alt.code;
+    }
+    el.langNotice.classList.add('visible');
+    markLangNoticeWrap();
+  });
+  notice.remaining = NOTICE_MS;
+  syncNoticeTimer();
+}
+
+function markLangNoticeWrap() {
+  el.langNotice.classList.remove('wrapped');
+  const text = el.langNoticeText;
+  const actions = el.langNoticeChange.parentElement;
+  if (actions.offsetTop > text.offsetTop + text.offsetHeight / 2) {
+    el.langNotice.classList.add('wrapped');
+  }
+}
+
+function syncNoticeTimer() {
+  const shouldRun = !el.langNotice.hidden && !notice.hovered && !notice.focused;
+  if (notice.timer && !shouldRun) {
+    clearTimeout(notice.timer);
+    notice.timer = null;
+    notice.remaining -= performance.now() - notice.startedAt;
+  } else if (!notice.timer && shouldRun) {
+    notice.startedAt = performance.now();
+    notice.timer = setTimeout(() => {
+      notice.timer = null;
+      hideLangNotice();
+    }, Math.max(0, notice.remaining));
+  }
+}
+
+function hideLangNotice() {
+  if (el.langNotice.hidden) return;
+  clearTimeout(notice.timer);
+  notice.timer = null;
+  notice.hovered = false;
+  notice.focused = false;
+  el.langNotice.classList.remove('visible');
+  const reduce = prefersReducedMotion();
+  setTimeout(() => {
+    if (!el.langNotice.classList.contains('visible')) el.langNotice.hidden = true;
+  }, reduce ? 0 : 260);
+  const done = notice.onDone;
+  notice.onDone = null;
+  if (done) done();
+}
+
+function bindLangNotice() {
+  el.langNoticeChange.addEventListener('click', () => openLangPanel());
+  el.langNoticeAlt.addEventListener('click', () => {
+    const code = el.langNoticeAlt.dataset.code;
+    if (code) setLanguage(code);
+    hideLangNotice();
+  });
+  el.langNoticeClose.addEventListener('click', hideLangNotice);
+  el.langNotice.addEventListener('pointerenter', () => { notice.hovered = true; syncNoticeTimer(); });
+  el.langNotice.addEventListener('pointerleave', () => { notice.hovered = false; syncNoticeTimer(); });
+  el.langNotice.addEventListener('focusin', () => { notice.focused = true; syncNoticeTimer(); });
+  el.langNotice.addEventListener('focusout', e => {
+    if (el.langNotice.contains(e.relatedTarget)) return;
+    notice.focused = false;
+    syncNoticeTimer();
+  });
 }
 
 // Trascinando giù l'intestazione il pannello segue il dito; oltre una
@@ -905,6 +1069,7 @@ function bindEvents() {
   });
   el.langSheet.addEventListener('close', onLangSheetClosed);
   bindLangSheetDrag();
+  bindLangNotice();
 
   el.infoBtn.addEventListener('click', () => {
     el.infoPanel.hidden ? openInfoPanel() : closeInfoPanel();
