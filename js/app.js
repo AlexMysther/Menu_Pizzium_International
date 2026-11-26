@@ -758,7 +758,12 @@ const CHECK_SVG = '<svg class="lang-check" width="18" height="18" viewBox="0 0 1
 
 const sheet = {
   auto: false,       // aperto da solo al primo accesso (non dalla bandierina)
-  onClosed: null     // chi l'ha aperto vuole sapere quando si chiude
+  onClosed: null,    // chi l'ha aperto vuole sapere quando si chiude
+  // Tasto indietro del telefono: all'apertura si aggiunge una voce alla
+  // cronologia, così "indietro" chiude il pannello invece di uscire dal
+  // sito. Se il pannello si chiude in un altro modo, la voce si toglie.
+  historyPushed: false,
+  historyBackPending: false
 };
 
 function langByCode(code) {
@@ -861,6 +866,10 @@ function openLangPanel({ auto = false, onClosed = null } = {}) {
   el.langSheet.style.transform = '';
   document.documentElement.classList.add('sheet-open');
   el.langSheet.showModal();
+  try {
+    history.pushState({ pizziumLangSheet: true }, '');
+    sheet.historyPushed = true;
+  } catch (e) {}
   el.langSwitchBtn.setAttribute('aria-expanded', 'true');
   // Il focus va sulla lingua attuale invece che sulla ✕: chi usa la
   // tastiera o un lettore di schermo parte da dove si trova.
@@ -897,6 +906,11 @@ function onLangSheetClosed() {
   d.style.transition = '';
   document.documentElement.classList.remove('sheet-open');
   el.langSwitchBtn.setAttribute('aria-expanded', 'false');
+  if (sheet.historyPushed) {
+    sheet.historyPushed = false;
+    sheet.historyBackPending = true;
+    history.back();
+  }
   const cb = sheet.onClosed;
   sheet.onClosed = null;
   sheet.auto = false;
@@ -1076,6 +1090,19 @@ function bindEvents() {
     closeLangPanel();
   });
   el.langSheet.addEventListener('close', onLangSheetClosed);
+  window.addEventListener('popstate', () => {
+    // È il nostro history.back() dopo una chiusura con ✕, tocco ecc.
+    if (sheet.historyBackPending) {
+      sheet.historyBackPending = false;
+      return;
+    }
+    // Il cliente ha premuto indietro col pannello aperto: la voce della
+    // cronologia l'ha già tolta il browser, basta chiudere.
+    if (sheet.historyPushed) {
+      sheet.historyPushed = false;
+      closeLangPanel();
+    }
+  });
   bindLangSheetDrag();
   bindLangNotice();
 
