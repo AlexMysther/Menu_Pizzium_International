@@ -58,10 +58,103 @@ const I18N = (() => {
     return deepMerge(fallbackDict, overrideDict);
   }
 
+  const STORAGE_KEY = 'pizzium_lang';
+
+  // Codici che alcuni telefoni usano al posto dei nostri: i norvegesi
+  // dicono "nb" (bokmål) o "nn" (nynorsk), i vecchi Android "iw" per
+  // l'ebraico. Senza questa tabella quei clienti vedevano il menu in
+  // italiano anche se la loro lingua c'è.
+  const LANG_ALIASES = { nb: 'no', nn: 'no', iw: 'he' };
+
+  // Paesi in cui si parla una lingua sola, usati solo come suggerimento
+  // quando il telefono è in inglese ma indica il paese (es. "en-DE").
+  // I paesi con più lingue (Svizzera, Belgio, Canada...) mancano apposta:
+  // lì non si può indovinare. Un codice che non abbiamo in languages.json
+  // viene semplicemente ignorato.
+  const COUNTRY_LANG = {
+    IT: 'it', SM: 'it',
+    DE: 'de', AT: 'de',
+    FR: 'fr',
+    ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', UY: 'es', EC: 'es',
+    PT: 'pt', BR: 'pt',
+    NL: 'nl', NO: 'no', SE: 'sv', RO: 'ro', HU: 'hu', HR: 'hr', SI: 'sl', RS: 'sr',
+    CZ: 'cs', SK: 'sk', PL: 'pl', RU: 'ru', UA: 'uk', GR: 'el',
+    CN: 'zh', TW: 'zh', JP: 'ja', KR: 'ko', TR: 'tr', IL: 'he',
+    SA: 'ar', EG: 'ar', JO: 'ar', KW: 'ar', QA: 'ar'
+  };
+
+  // localStorage può mancare o lanciare errori (browser dentro Instagram,
+  // navigazione in incognito): in quel caso la scelta resta almeno in
+  // memoria per la visita in corso.
+  const memoryStore = {};
+
+  function storageGet(key) {
+    try {
+      const v = localStorage.getItem(key);
+      if (v !== null) return v;
+    } catch (e) {}
+    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+  }
+
+  function storageSet(key, value) {
+    memoryStore[key] = value;
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function savedLangCode() {
+    return storageGet(STORAGE_KEY);
+  }
+
+  function saveLangCode(code) {
+    storageSet(STORAGE_KEY, code);
+  }
+
+  // "pt-BR" → "pt", "nb-NO" → "no".
+  function normalizeLangTag(tag) {
+    const base = String(tag).split(/[-_]/)[0].toLowerCase();
+    return LANG_ALIASES[base] || base;
+  }
+
+  // Le lingue impostate sul telefono, nell'ordine scelto dal cliente.
+  function phoneLanguageTags() {
+    const list = navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language];
+    return Array.from(list).filter(Boolean);
+  }
+
+  // Codici delle lingue del telefono, normalizzati e senza doppioni.
+  function phoneLangCodes() {
+    const out = [];
+    phoneLanguageTags().forEach(tag => {
+      const code = normalizeLangTag(tag);
+      if (code && !out.includes(code)) out.push(code);
+    });
+    return out;
+  }
+
+  // La lingua del paese indicato dalla prima lingua del telefono, se è un
+  // paese con una lingua sola: "en-DE" → "de". Salta lo script ("Hant").
+  function phoneCountryLangCode() {
+    const first = phoneLanguageTags()[0];
+    if (!first) return null;
+    const region = String(first).split(/[-_]/).slice(1).find(p => /^[A-Za-z]{2}$/.test(p));
+    return region ? COUNTRY_LANG[region.toUpperCase()] || null : null;
+  }
+
+  // Prima ipotesi, fatta prima di sapere quali lingue esistono, così il
+  // file della lingua si scarica in parallelo a tutto il resto.
   function guessInitialLangCode() {
-    const saved = localStorage.getItem('pizzium_lang');
-    if (saved) return saved;
-    return (navigator.language || FALLBACK_LANG).slice(0, 2).toLowerCase();
+    return savedLangCode() || phoneLangCodes()[0] || FALLBACK_LANG;
+  }
+
+  // La lingua vera con cui aprire il menu, ora che sappiamo quali abbiamo:
+  // la scelta salvata, altrimenti la prima lingua del telefono che abbiamo,
+  // altrimenti l'italiano.
+  function resolveInitialLangCode(available) {
+    const saved = savedLangCode();
+    if (saved && available.includes(saved)) return saved;
+    return phoneLangCodes().find(code => available.includes(code)) || FALLBACK_LANG;
   }
 
   // Returns undefined (not the path) when the key is absent, so callers can
@@ -83,5 +176,9 @@ const I18N = (() => {
     return v == null ? path : v;
   }
 
-  return { FALLBACK_LANG, loadLanguages, loadLangFile, getTranslations, combine, guessInitialLangCode, get, t };
+  return {
+    FALLBACK_LANG, loadLanguages, loadLangFile, getTranslations, combine,
+    guessInitialLangCode, resolveInitialLangCode, savedLangCode, saveLangCode,
+    phoneLangCodes, phoneCountryLangCode, storageGet, storageSet, get, t
+  };
 })();

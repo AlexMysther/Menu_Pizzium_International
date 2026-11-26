@@ -103,10 +103,17 @@ async function init() {
   state.itDict = fallbackDict;
 
   const codes = languages.map(l => l.code);
-  const initialLang = codes.includes(guessCode) ? guessCode : I18N.FALLBACK_LANG;
+  const initialLang = I18N.resolveInitialLangCode(codes);
+  // Quasi sempre l'ipotesi era giusta e il file è già arrivato. Serve un
+  // secondo giro solo quando la prima lingua del telefono non c'è e si
+  // ripiega sulla seconda (es. finlandese + inglese → inglese).
+  let overrideDict = initialLang === guessCode ? guessDict : null;
+  if (initialLang !== I18N.FALLBACK_LANG && !overrideDict) {
+    overrideDict = await I18N.loadLangFile(initialLang).catch(() => null);
+  }
   const dict = initialLang === I18N.FALLBACK_LANG
     ? fallbackDict
-    : I18N.combine(fallbackDict, guessDict);
+    : I18N.combine(fallbackDict, overrideDict);
 
   applyLanguage(initialLang, dict);
   bindEvents();
@@ -142,7 +149,7 @@ async function setLanguage(code) {
 function applyLanguage(code, dict) {
   state.currentLang = code;
   state.dict = dict;
-  localStorage.setItem('pizzium_lang', code);
+  I18N.saveLangCode(code);
 
   const lang = state.languages.find(l => l.code === code);
   document.documentElement.lang = code;
