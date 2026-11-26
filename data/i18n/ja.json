@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "言語を選択",
+    "close": "閉じる",
+    "langNotice": "日本語メニュー",
+    "langChange": "変更",
     "glossaryNote": "下線のある食材をタップすると説明が表示されます。",
     "menuTitle": "私たちのメニュー",
     "searchPlaceholder": "カテゴリー内を検索...",

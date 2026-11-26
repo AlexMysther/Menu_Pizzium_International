@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "选择语言",
+    "close": "关闭",
+    "langNotice": "中文菜单",
+    "langChange": "更改",
     "glossaryNote": "点按带下划线的食材，即可查看说明。",
     "menuTitle": "我们的菜单",
     "searchPlaceholder": "在分类中搜索...",

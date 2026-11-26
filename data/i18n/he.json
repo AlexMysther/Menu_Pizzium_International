@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "בחרו שפה",
+    "close": "סגירה",
+    "langNotice": "תפריט בעברית",
+    "langChange": "שינוי",
     "glossaryNote": "הקישו על המרכיבים המסומנים בקו תחתון כדי לראות מה הם.",
     "menuTitle": "התפריט שלנו",
     "searchPlaceholder": "חיפוש בקטגוריה...",

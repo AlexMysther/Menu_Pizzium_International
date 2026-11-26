@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Изаберите језик",
+    "close": "Затвори",
+    "langNotice": "Мени на српском",
+    "langChange": "Промени",
     "glossaryNote": "Додирните подвучене састојке да сазнате шта су.",
     "menuTitle": "НАШ МЕНИ",
     "searchPlaceholder": "Претрага у категорији...",

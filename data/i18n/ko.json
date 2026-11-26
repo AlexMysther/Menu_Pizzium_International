@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "언어 선택",
+    "close": "닫기",
+    "langNotice": "한국어 메뉴",
+    "langChange": "변경",
     "glossaryNote": "밑줄 친 재료를 누르면 설명을 볼 수 있습니다.",
     "menuTitle": "저희 메뉴",
     "searchPlaceholder": "카테고리 내 검색...",

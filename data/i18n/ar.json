@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "اختر لغتك",
+    "close": "إغلاق",
+    "langNotice": "القائمة بالعربية",
+    "langChange": "تغيير",
     "glossaryNote": "اضغط على المكوّنات التي تحتها خط لمعرفة ما هي.",
     "menuTitle": "قائمتنا",
     "searchPlaceholder": "ابحث في الفئة...",

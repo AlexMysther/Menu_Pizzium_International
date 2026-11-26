@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Odaberite jezik",
+    "close": "Zatvori",
+    "langNotice": "Jelovnik na hrvatskom",
+    "langChange": "Promijeni",
     "glossaryNote": "Dodirnite podcrtane sastojke da biste saznali što su.",
     "menuTitle": "NAŠ JELOVNIK",
     "searchPlaceholder": "Pretraži u kategoriji...",

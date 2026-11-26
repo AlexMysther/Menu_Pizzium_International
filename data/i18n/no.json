@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Velg språk",
+    "close": "Lukk",
+    "langNotice": "Meny på norsk",
+    "langChange": "Endre",
     "glossaryNote": "Trykk på de understrekede ingrediensene for å se hva de er.",
     "menuTitle": "VÅR MENY",
     "searchPlaceholder": "Søk i kategorien...",

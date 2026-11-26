@@ -22,12 +22,26 @@
   </button>
 </header>
 
-<div class="lang-panel" id="langPanel" role="dialog" aria-modal="true" hidden>
-  <div class="lang-panel-inner">
-    <ul class="lang-list" id="langList"></ul>
+<dialog class="lang-sheet" id="langSheet" aria-labelledby="langSheetTitle">
+  <div class="lang-sheet-box">
+    <div class="lang-sheet-head" id="langSheetHead">
+      <span class="lang-sheet-handle" aria-hidden="true"></span>
+      <div class="lang-sheet-titlebar">
+        <h2 class="lang-sheet-title" id="langSheetTitle">
+          <svg class="globe-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.5"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25C9.5 18.65 8.25 15.57 8.25 12S9.5 5.35 12 2.75Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span id="langSheetTitleText"></span>
+        </h2>
+        <button class="lang-sheet-close" id="langSheetClose" type="button" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lang-sheet-body">
+      <ul class="lang-suggested" id="langSuggested" hidden></ul>
+      <ul class="lang-list" id="langList"></ul>
+    </div>
   </div>
-</div>
-<div class="lang-backdrop" id="langBackdrop" hidden></div>
+</dialog>
 
 <div class="info-panel" id="infoPanel" role="dialog" aria-modal="true" hidden>
   <div class="info-panel-inner">

@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Alege limba",
+    "close": "Închide",
+    "langNotice": "Meniu în română",
+    "langChange": "Schimbă",
     "glossaryNote": "Atinge ingredientele subliniate pentru a vedea ce sunt.",
     "menuTitle": "MENIUL NOSTRU",
     "searchPlaceholder": "Caută în categorie...",

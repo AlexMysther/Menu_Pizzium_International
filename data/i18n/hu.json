@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Válasszon nyelvet",
+    "close": "Bezárás",
+    "langNotice": "Magyar nyelvű étlap",
+    "langChange": "Módosítás",
     "glossaryNote": "Koppintson az aláhúzott hozzávalókra, hogy megtudja, mik azok.",
     "menuTitle": "ÉTLAPUNK",
     "searchPlaceholder": "Keresés a kategóriában...",

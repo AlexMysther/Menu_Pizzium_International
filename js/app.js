@@ -41,8 +41,11 @@ const el = {
   langFlag: document.getElementById('langFlag'),
   langCode: document.getElementById('langCode'),
   langSwitchBtn: document.getElementById('langSwitchBtn'),
-  langPanel: document.getElementById('langPanel'),
-  langBackdrop: document.getElementById('langBackdrop'),
+  langSheet: document.getElementById('langSheet'),
+  langSheetHead: document.getElementById('langSheetHead'),
+  langSheetTitleText: document.getElementById('langSheetTitleText'),
+  langSheetClose: document.getElementById('langSheetClose'),
+  langSuggested: document.getElementById('langSuggested'),
   langList: document.getElementById('langList'),
   infoBtn: document.getElementById('infoBtn'),
   infoPanel: document.getElementById('infoPanel'),
@@ -691,35 +694,187 @@ function closeGloss() {
   el.glossPopover.hidden = true;
 }
 
+// Titolo del pannello quando si apre da solo al primo accesso: sempre in
+// inglese, perché in quel caso non sappiamo ancora se il cliente legge la
+// lingua del menu (telefono in inglese o in una lingua che non abbiamo).
+const LANG_SHEET_AUTO_TITLE = 'Choose your language';
+
+const CHECK_SVG = '<svg class="lang-check" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const sheet = {
+  auto: false,       // aperto da solo al primo accesso (non dalla bandierina)
+  onClosed: null     // chi l'ha aperto vuole sapere quando si chiude
+};
+
+function langByCode(code) {
+  return state.languages.find(l => l.code === code);
+}
+
+function flagImg(l) {
+  // alt vuoto: il nome della lingua è già scritto accanto alla bandiera.
+  return `<img class="flag" src="${l.flag}" srcset="${retinaFlag(l.flag)} 2x" alt="">`;
+}
+
+// Lingue suggerite (max 3, la lingua attuale compresa e messa per ultima):
+// 1. le lingue del telefono che abbiamo;
+// 2. se il telefono è in inglese e indica un paese con una lingua sola
+//    ("en-DE"), la lingua di quel paese;
+// 3. l'inglese, se la lingua del telefono non ce l'abbiamo.
+// Se resterebbe solo la lingua attuale, non si mostra niente.
+function suggestedLangCodes() {
+  const available = state.languages.map(l => l.code);
+  const out = [];
+  const add = code => {
+    if (code && available.includes(code) && !out.includes(code)) out.push(code);
+  };
+  const phone = I18N.phoneLangCodes();
+  phone.forEach(add);
+  if (phone[0] === 'en') add(I18N.phoneCountryLangCode());
+  if (phone[0] && !available.includes(phone[0])) add('en');
+
+  const others = out.filter(code => code !== state.currentLang).slice(0, 2);
+  return others.length ? [...others, state.currentLang] : [];
+}
+
+function chooseLanguage(code) {
+  if (code !== state.currentLang) setLanguage(code);
+  closeLangPanel();
+}
+
 function renderLangList() {
-  el.langList.innerHTML = '';
-  state.languages.forEach(l => {
+  el.langSuggested.innerHTML = '';
+  const suggested = suggestedLangCodes();
+  suggested.forEach(code => {
+    const l = langByCode(code);
+    if (!l) return;
+    const active = code === state.currentLang;
     const li = document.createElement('li');
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'lang-item' + (l.code === state.currentLang ? ' active' : '');
-    btn.innerHTML = `<img class="flag" src="${l.flag}" srcset="${retinaFlag(l.flag)} 2x" alt="${l.englishName}"><span class="native">${l.nativeName}</span><span class="english">${l.englishName}</span>`;
-    btn.addEventListener('click', () => {
-      setLanguage(l.code);
-      closeLangPanel();
-    });
+    btn.lang = l.code;
+    btn.className = 'lang-suggestion' + (active ? ' active' : '');
+    if (active) btn.setAttribute('aria-current', 'true');
+    btn.innerHTML = `${flagImg(l)}<span class="native">${l.nativeName}</span>${active ? CHECK_SVG : ''}`;
+    btn.addEventListener('click', () => chooseLanguage(l.code));
+    li.appendChild(btn);
+    el.langSuggested.appendChild(li);
+  });
+  el.langSuggested.hidden = suggested.length === 0;
+
+  el.langList.innerHTML = '';
+  state.languages.forEach(l => {
+    const active = l.code === state.currentLang;
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lang-item' + (active ? ' active' : '');
+    if (active) btn.setAttribute('aria-current', 'true');
+    btn.innerHTML = `${flagImg(l)}<span class="native" lang="${l.code}">${l.nativeName}</span><span class="english" lang="en">${l.englishName}</span>${active ? CHECK_SVG : ''}`;
+    btn.addEventListener('click', () => chooseLanguage(l.code));
     li.appendChild(btn);
     el.langList.appendChild(li);
   });
 }
 
-function openLangPanel() {
-  closeGloss();
-  el.langPanel.hidden = false;
-  el.langBackdrop.hidden = false;
-  el.langSwitchBtn.setAttribute('aria-expanded', 'true');
-  renderLangList();
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+// auto: aperto da solo al primo accesso. onClosed: chiamata a pannello
+// chiuso, comunque sia stato chiuso.
+function openLangPanel({ auto = false, onClosed = null } = {}) {
+  if (el.langSheet.open) return;
+  closeGloss();
+  closeInfoPanel();
+  sheet.auto = auto;
+  sheet.onClosed = onClosed;
+  el.langSheetTitleText.textContent = auto ? LANG_SHEET_AUTO_TITLE : tr('ui.langPanelTitle');
+  el.langSheetClose.setAttribute('aria-label', auto ? 'Close' : tr('ui.close'));
+  renderLangList();
+  el.langSheet.classList.remove('closing');
+  el.langSheet.style.removeProperty('--drag-from');
+  el.langSheet.style.transform = '';
+  document.documentElement.classList.add('sheet-open');
+  el.langSheet.showModal();
+  el.langSwitchBtn.setAttribute('aria-expanded', 'true');
+  // Il focus va sulla lingua attuale invece che sulla ✕: chi usa la
+  // tastiera o un lettore di schermo parte da dove si trova.
+  const current = el.langSheet.querySelector('.lang-suggestion.active, .lang-item.active');
+  if (current) current.focus({ preventScroll: true });
+}
+
+// Chiude con l'animazione verso il basso; la pulizia vera avviene
+// nell'evento "close" del dialog (onLangSheetClosed).
 function closeLangPanel() {
-  el.langPanel.hidden = true;
-  el.langBackdrop.hidden = true;
+  const d = el.langSheet;
+  if (!d.open || d.classList.contains('closing')) return;
+  if (prefersReducedMotion()) {
+    d.close();
+    return;
+  }
+  d.classList.add('closing');
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    d.removeEventListener('animationend', finish);
+    d.close();
+  };
+  d.addEventListener('animationend', finish);
+  setTimeout(finish, 300); // se l'animazione non parte, si chiude lo stesso
+}
+
+function onLangSheetClosed() {
+  const d = el.langSheet;
+  d.classList.remove('closing');
+  d.style.removeProperty('--drag-from');
+  d.style.transform = '';
+  d.style.transition = '';
+  document.documentElement.classList.remove('sheet-open');
   el.langSwitchBtn.setAttribute('aria-expanded', 'false');
+  const cb = sheet.onClosed;
+  sheet.onClosed = null;
+  sheet.auto = false;
+  if (cb) cb();
+}
+
+// Trascinando giù l'intestazione il pannello segue il dito; oltre una
+// certa distanza (o con un gesto veloce) si chiude, altrimenti torna su.
+function bindLangSheetDrag() {
+  const d = el.langSheet;
+  let startY = null;
+  let startT = 0;
+  let dy = 0;
+
+  el.langSheetHead.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    startY = e.clientY;
+    startT = performance.now();
+    dy = 0;
+    d.style.transition = 'none';
+    el.langSheetHead.setPointerCapture(e.pointerId);
+  });
+  el.langSheetHead.addEventListener('pointermove', e => {
+    if (startY === null) return;
+    dy = Math.max(0, e.clientY - startY);
+    d.style.transform = dy ? `translateY(${dy}px)` : '';
+  });
+  const end = () => {
+    if (startY === null) return;
+    const speed = dy / Math.max(1, performance.now() - startT); // px/ms
+    startY = null;
+    if (dy > 90 || (dy > 30 && speed > 0.6)) {
+      d.style.transition = '';
+      d.style.transform = '';
+      d.style.setProperty('--drag-from', `translateY(${dy}px)`);
+      closeLangPanel();
+    } else {
+      d.style.transition = 'transform .18s ease-out';
+      d.style.transform = '';
+    }
+  };
+  el.langSheetHead.addEventListener('pointerup', end);
+  el.langSheetHead.addEventListener('pointercancel', end);
 }
 
 function openInfoPanel() {
@@ -737,11 +892,19 @@ function closeInfoPanel() {
 }
 
 function bindEvents() {
-  el.langSwitchBtn.addEventListener('click', () => {
-    closeInfoPanel();
-    el.langPanel.hidden ? openLangPanel() : closeLangPanel();
+  el.langSwitchBtn.addEventListener('click', () => openLangPanel());
+  el.langSheetClose.addEventListener('click', closeLangPanel);
+  // Un tocco fuori dal pannello (sullo sfondo scuro) arriva al dialog stesso.
+  el.langSheet.addEventListener('click', e => {
+    if (e.target === el.langSheet) closeLangPanel();
   });
-  el.langBackdrop.addEventListener('click', closeLangPanel);
+  // Esc: chiusura con la stessa animazione degli altri modi.
+  el.langSheet.addEventListener('cancel', e => {
+    e.preventDefault();
+    closeLangPanel();
+  });
+  el.langSheet.addEventListener('close', onLangSheetClosed);
+  bindLangSheetDrag();
 
   el.infoBtn.addEventListener('click', () => {
     el.infoPanel.hidden ? openInfoPanel() : closeInfoPanel();

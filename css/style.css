@@ -94,20 +94,21 @@ button { font-family: inherit; }
   box-shadow: 0 0 0 1px rgba(255,255,255,.4);
 }
 
-/* Language panel */
-.lang-backdrop, .info-backdrop {
+/* Info panel container */
+.info-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,.35);
   z-index: 25;
 }
 
-.lang-panel, .info-panel {
+.info-panel {
   position: fixed;
   top: 56px;
   right: 12px;
   left: 12px;
   max-width: 360px;
+  margin-right: auto;
   background: var(--red);
   border-radius: 16px;
   z-index: 30;
@@ -115,13 +116,173 @@ button { font-family: inherit; }
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0,0,0,.25);
 }
-.lang-panel { margin-left: auto; }
-.info-panel { margin-right: auto; }
 
-.lang-panel-inner {
+/* Pannello lingue: sale dal basso (bottom sheet), si usa col pollice. */
+.lang-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  max-height: 85dvh;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -8px 30px rgba(0,0,0,.2);
+  overflow: hidden;
+}
+.lang-sheet::backdrop { background: rgba(0,0,0,.4); }
+.lang-sheet[open] { animation: sheet-up .26s cubic-bezier(.2,.8,.3,1); }
+.lang-sheet[open]::backdrop { animation: fade-in .26s ease-out; }
+.lang-sheet.closing { animation: sheet-down .2s ease-in forwards; }
+.lang-sheet.closing::backdrop { animation: fade-out .2s ease-in forwards; }
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-down { from { transform: var(--drag-from, none); } to { transform: translateY(100%); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.lang-sheet-box {
   display: flex;
   flex-direction: column;
-  max-height: 70vh;
+  max-height: 85vh;
+  max-height: 85dvh;
+}
+
+/* Intestazione fissa: maniglia, titolo, ✕. Trascinandola giù si chiude. */
+.lang-sheet-head {
+  flex-shrink: 0;
+  padding: 8px 8px 4px 20px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html[dir="rtl"] .lang-sheet-head { padding: 8px 20px 4px 8px; }
+.lang-sheet-handle {
+  display: block;
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d6d6d6;
+  margin: 0 auto 4px;
+}
+.lang-sheet-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lang-sheet-title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.globe-icon { color: var(--red); flex-shrink: 0; }
+.lang-sheet-close {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.lang-sheet-close:hover { background: #f3f3f3; }
+
+.lang-sheet-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 12px calc(14px + env(safe-area-inset-bottom));
+}
+
+/* Lingue suggerite: pulsanti grandi in rosso Pizzium. */
+.lang-suggested {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 6px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid #ececec;
+}
+.lang-suggested[hidden] { display: none; }
+.lang-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1.5px solid var(--pill-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--red);
+  font-size: 16.5px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.lang-suggestion:hover { background: #fdf3f3; }
+.lang-suggestion.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* Tutte le lingue: righe neutre. */
+.lang-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lang-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-size: 15.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.lang-item:hover { background: #f5f5f5; }
+.lang-item.active { color: var(--red); background: #fdf3f3; }
+.lang-item .flag, .lang-suggestion .flag {
+  width: 24px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.12);
+  flex-shrink: 0;
+}
+.lang-item .native { font-weight: 700; }
+.lang-item .english { color: var(--muted); font-size: 13px; margin-inline-start: auto; }
+.lang-item.active .english { color: var(--red); opacity: .8; }
+.lang-check { margin-inline-start: auto; flex-shrink: 0; }
+.lang-item .english + .lang-check { margin-inline-start: 0; }
+
+/* Sotto il pannello la pagina non deve scorrere (anche su iPhone). */
+html.sheet-open, html.sheet-open body { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-sheet[open], .lang-sheet[open]::backdrop,
+  .lang-sheet.closing, .lang-sheet.closing::backdrop { animation: none; }
 }
 
 /* Info panel */
@@ -182,41 +343,6 @@ button { font-family: inherit; }
   line-height: 1.4;
   opacity: .85;
 }
-
-.lang-list {
-  list-style: none;
-  margin: 0;
-  padding: 10px 6px;
-  overflow-y: auto;
-}
-
-.lang-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  background: none;
-  border: none;
-  color: #fff;
-  padding: 10px 10px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 15px;
-  text-align: left;
-}
-.lang-item:hover, .lang-item.active {
-  background: rgba(255,255,255,.18);
-}
-.lang-item .flag {
-  width: 24px;
-  height: 18px;
-  object-fit: cover;
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.15);
-  flex-shrink: 0;
-}
-.lang-item .native { font-weight: 600; }
-.lang-item .english { opacity: .75; font-size: 12px; margin-inline-start: auto; }
 
 /* Content */
 .content {
@@ -514,13 +640,11 @@ html[dir="rtl"] .menu-item { flex-direction: row-reverse; }
 html[dir="rtl"] .item-body { grid-template-columns: auto 1fr; }
 html[dir="rtl"] .item-name { grid-column: 2; text-align: right; }
 html[dir="rtl"] .item-price { grid-column: 1; }
-html[dir="rtl"] .lang-panel { right: auto; left: 12px; }
-html[dir="rtl"] .info-panel { left: auto; right: 12px; }
-html[dir="rtl"] .lang-item .english { margin-inline-start: 0; margin-inline-end: auto; }
+html[dir="rtl"] .info-panel { left: auto; right: 12px; margin-right: 0; margin-left: auto; }
 
 @media (max-width: 420px) {
   .content { padding: 16px 14px 8px; }
-  .lang-panel, .info-panel { left: 10px; right: 10px; max-width: none; }
+  .info-panel { left: 10px; right: 10px; max-width: none; }
 }
 
 /* Glossario: termini toccabili dentro le descrizioni */

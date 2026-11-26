@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Оберіть мову",
+    "close": "Закрити",
+    "langNotice": "Меню українською",
+    "langChange": "Змінити",
     "glossaryNote": "Натисніть на підкреслені інгредієнти, щоб дізнатися, що це.",
     "menuTitle": "НАШЕ МЕНЮ",
     "searchPlaceholder": "Пошук у категорії...",

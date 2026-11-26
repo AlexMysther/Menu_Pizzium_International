@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Välj språk",
+    "close": "Stäng",
+    "langNotice": "Meny på svenska",
+    "langChange": "Ändra",
     "glossaryNote": "Tryck på de understrukna ingredienserna för att se vad de är.",
     "menuTitle": "VÅR MENY",
     "searchPlaceholder": "Sök i kategorin...",

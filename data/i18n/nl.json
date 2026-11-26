@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Kies je taal",
+    "close": "Sluiten",
+    "langNotice": "Menu in het Nederlands",
+    "langChange": "Wijzigen",
     "glossaryNote": "Tik op de onderstreepte ingrediënten om te zien wat ze zijn.",
     "menuTitle": "ONS MENU",
     "searchPlaceholder": "Zoeken in categorie...",

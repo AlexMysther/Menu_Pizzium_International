@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Izberite jezik",
+    "close": "Zapri",
+    "langNotice": "Meni v slovenščini",
+    "langChange": "Spremeni",
     "glossaryNote": "Dotaknite se podčrtanih sestavin, da izveste, kaj so.",
     "menuTitle": "NAŠ MENI",
     "searchPlaceholder": "Iskanje v kategoriji...",

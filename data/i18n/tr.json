@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Dil seçin",
+    "close": "Kapat",
+    "langNotice": "Türkçe menü",
+    "langChange": "Değiştir",
     "glossaryNote": "Altı çizili malzemelere dokunarak ne olduklarını görebilirsiniz.",
     "menuTitle": "MENÜMÜZ",
     "searchPlaceholder": "Kategoride ara...",

@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Wybierz język",
+    "close": "Zamknij",
+    "langNotice": "Menu po polsku",
+    "langChange": "Zmień",
     "glossaryNote": "Dotknij podkreślonych składników, aby zobaczyć, czym są.",
     "menuTitle": "NASZE MENU",
     "searchPlaceholder": "Szukaj w kategorii...",

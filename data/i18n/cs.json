@@ -1,5 +1,9 @@
 {
   "ui": {
+    "langPanelTitle": "Vyberte jazyk",
+    "close": "Zavřít",
+    "langNotice": "Menu v češtině",
+    "langChange": "Změnit",
     "glossaryNote": "Klepnutím na podtržené suroviny zjistíte, co to je.",
     "menuTitle": "NAŠE MENU",
     "searchPlaceholder": "Hledat v kategorii...",
