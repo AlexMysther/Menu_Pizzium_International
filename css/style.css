@@ -85,6 +85,18 @@ button { font-family: inherit; }
   font-weight: 600;
 }
 .lang-switch svg { transition: transform .15s ease; }
+
+/* Dopo l'aiuto del primo accesso la bandierina pulsa due volte, una volta
+   sola: "la lingua si cambia da qui". L'alone è bianco perché l'header è
+   rosso. Niente animazione per chi l'ha disattivata sul telefono. */
+@keyframes lang-switch-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+  50% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(255,255,255,.35); }
+}
+.lang-switch.pulse { animation: lang-switch-pulse .5s ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch.pulse { animation: none; }
+}
 .lang-switch[aria-expanded="true"] svg { transform: rotate(180deg); }
 .flag-icon {
   width: 20px;

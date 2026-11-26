@@ -184,6 +184,14 @@ function finishFirstVisitHelp() {
   if (firstVisitHelpDone) return;
   firstVisitHelpDone = true;
   ConsentManager.releaseBanner();
+  pulseLangSwitch();
+}
+
+function pulseLangSwitch() {
+  if (prefersReducedMotion()) return;
+  const btn = el.langSwitchBtn;
+  btn.classList.add('pulse');
+  btn.addEventListener('animationend', () => btn.classList.remove('pulse'), { once: true });
 }
 
 function recommendedItems() {
