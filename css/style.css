@@ -130,7 +130,7 @@ button { font-family: inherit; }
 }
 
 /* Pannello lingue: sale dal basso (bottom sheet), si usa col pollice. */
-.lang-sheet {
+.sheet {
   position: fixed;
   inset: auto 0 0;
   margin: 0 auto;
@@ -146,18 +146,18 @@ button { font-family: inherit; }
   box-shadow: 0 -8px 30px rgba(0,0,0,.2);
   overflow: hidden;
 }
-.lang-sheet::backdrop { background: rgba(0,0,0,.4); }
-.lang-sheet[open] { animation: sheet-up .26s cubic-bezier(.2,.8,.3,1); }
-.lang-sheet[open]::backdrop { animation: fade-in .26s ease-out; }
-.lang-sheet.closing { animation: sheet-down .2s ease-in forwards; }
-.lang-sheet.closing::backdrop { animation: fade-out .2s ease-in forwards; }
+.sheet::backdrop { background: rgba(0,0,0,.4); }
+.sheet[open] { animation: sheet-up .26s cubic-bezier(.2,.8,.3,1); }
+.sheet[open]::backdrop { animation: fade-in .26s ease-out; }
+.sheet.closing { animation: sheet-down .2s ease-in forwards; }
+.sheet.closing::backdrop { animation: fade-out .2s ease-in forwards; }
 
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes sheet-down { from { transform: var(--drag-from, none); } to { transform: translateY(100%); } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
 
-.lang-sheet-box {
+.sheet-box {
   display: flex;
   flex-direction: column;
   max-height: 85vh;
@@ -165,7 +165,7 @@ button { font-family: inherit; }
 }
 
 /* Intestazione fissa: maniglia, titolo, ✕. Trascinandola giù si chiude. */
-.lang-sheet-head {
+.sheet-head {
   flex-shrink: 0;
   padding: 8px 8px 4px 20px;
   touch-action: none;
@@ -173,8 +173,8 @@ button { font-family: inherit; }
   user-select: none;
   -webkit-user-select: none;
 }
-html[dir="rtl"] .lang-sheet-head { padding: 8px 20px 4px 8px; }
-.lang-sheet-handle {
+html[dir="rtl"] .sheet-head { padding: 8px 20px 4px 8px; }
+.sheet-handle {
   display: block;
   width: 40px;
   height: 5px;
@@ -182,12 +182,12 @@ html[dir="rtl"] .lang-sheet-head { padding: 8px 20px 4px 8px; }
   background: #d6d6d6;
   margin: 0 auto 4px;
 }
-.lang-sheet-titlebar {
+.sheet-titlebar {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.lang-sheet-title {
+.sheet-title {
   flex: 1;
   display: flex;
   align-items: center;
@@ -197,7 +197,7 @@ html[dir="rtl"] .lang-sheet-head { padding: 8px 20px 4px 8px; }
   font-weight: 800;
 }
 .globe-icon { color: var(--red); flex-shrink: 0; }
-.lang-sheet-close {
+.sheet-close {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
@@ -210,9 +210,9 @@ html[dir="rtl"] .lang-sheet-head { padding: 8px 20px 4px 8px; }
   color: var(--muted);
   cursor: pointer;
 }
-.lang-sheet-close:hover { background: #f3f3f3; }
+.sheet-close:hover { background: #f3f3f3; }
 
-.lang-sheet-body {
+.sheet-body {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 4px 12px calc(14px + env(safe-area-inset-bottom));
@@ -363,7 +363,7 @@ html[dir="rtl"] .lang-sheet-head { padding: 8px 20px 4px 8px; }
 }
 
 /* Focus visibile ma in tono col pannello (non il bordo nero di default). */
-.lang-suggestion:focus-visible, .lang-item:focus-visible, .lang-sheet-close:focus-visible {
+.lang-suggestion:focus-visible, .lang-item:focus-visible, .sheet-close:focus-visible {
   outline: 3px solid rgba(193,39,45,.35);
   outline-offset: 2px;
 }
@@ -377,8 +377,8 @@ html[dir="rtl"] .lang-sheet-head { padding: 8px 20px 4px 8px; }
 html.sheet-open, html.sheet-open body { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  .lang-sheet[open], .lang-sheet[open]::backdrop,
-  .lang-sheet.closing, .lang-sheet.closing::backdrop { animation: none; }
+  .sheet[open], .sheet[open]::backdrop,
+  .sheet.closing, .sheet.closing::backdrop { animation: none; }
 }
 
 /* Info panel */
