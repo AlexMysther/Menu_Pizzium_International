@@ -826,7 +826,8 @@ function renderLangList() {
   el.langSuggested.hidden = suggested.length === 0;
 
   el.langList.innerHTML = '';
-  state.languages.forEach(l => {
+  // Le lingue già suggerite in alto non si ripetono nella lista completa.
+  state.languages.filter(l => !suggested.includes(l.code)).forEach(l => {
     const active = l.code === state.currentLang;
     const li = document.createElement('li');
     const btn = document.createElement('button');
