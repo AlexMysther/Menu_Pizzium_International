@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "Zrušiť",
     "orderAdd": "Pridať",
     "orderRemove": "Odobrať",
     "orderTitle": "Moja objednávka",

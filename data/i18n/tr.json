@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "Vazgeç",
     "orderAdd": "Ekle",
     "orderRemove": "Çıkar",
     "orderTitle": "Siparişim",

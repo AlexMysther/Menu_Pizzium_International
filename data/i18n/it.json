@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "Annulla",
     "orderAdd": "Aggiungi",
     "orderRemove": "Togli",
     "orderTitle": "Il mio ordine",

@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "취소",
     "orderAdd": "추가",
     "orderRemove": "빼기",
     "orderTitle": "내 주문",

@@ -144,10 +144,19 @@ const OrderUI = (() => {
       choiceTitle: document.getElementById('choiceSheetTitleText'),
       choiceClose: document.getElementById('choiceSheetClose'),
       choiceQuestion: document.getElementById('choiceQuestion'),
-      choiceOptions: document.getElementById('choiceOptions')
+      choiceOptions: document.getElementById('choiceOptions'),
+      confirm: document.getElementById('confirmDialog'),
+      confirmText: document.getElementById('confirmText'),
+      confirmCancel: document.getElementById('confirmCancel'),
+      confirmOk: document.getElementById('confirmOk')
     };
     choiceSheet = Sheet.create(ui.choiceSheet);
-    orderSheet = Sheet.create(ui.orderSheet);
+    // Se la schermata dell'ordine si chiude (es. tasto indietro), si
+    // chiude anche la conferma aperta sopra.
+    orderSheet = Sheet.create(ui.orderSheet, {
+      onClose: () => { if (ui.confirm.open) ui.confirm.close(); }
+    });
+    bindConfirm();
     ui.bar.addEventListener('click', openOrderScreen);
     Order.onChange(refresh);
     refresh();
@@ -422,9 +431,7 @@ const OrderUI = (() => {
     clear.type = 'button';
     clear.className = 'order-clear';
     clear.textContent = tr('ui.orderClear');
-    clear.addEventListener('click', () => {
-      if (window.confirm(tr('ui.orderClearConfirm'))) Order.clear();
-    });
+    clear.addEventListener('click', () => askConfirm(tr('ui.orderClearConfirm'), tr('ui.orderClear'), () => Order.clear()));
     body.appendChild(clear);
 
     body.scrollTop = scroll;
@@ -510,6 +517,34 @@ const OrderUI = (() => {
 
     li.append(qty, main, side);
     return li;
+  }
+
+  /* --- Conferma (al posto di window.confirm, che mostra il nome del
+     sito e non si può adattare allo stile del menu) --- */
+
+  let onConfirm = null;
+
+  function askConfirm(question, okLabel, action) {
+    onConfirm = action;
+    ui.confirmText.textContent = question;
+    ui.confirmCancel.textContent = tr('ui.orderCancel');
+    ui.confirmOk.textContent = okLabel;
+    ui.confirm.showModal();
+    ui.confirmCancel.focus();
+  }
+
+  function bindConfirm() {
+    ui.confirmCancel.addEventListener('click', () => ui.confirm.close());
+    ui.confirmOk.addEventListener('click', () => {
+      const action = onConfirm;
+      ui.confirm.close();
+      if (action) action();
+    });
+    // Tocco fuori dal riquadro = annulla.
+    ui.confirm.addEventListener('click', e => {
+      if (e.target === ui.confirm) ui.confirm.close();
+    });
+    ui.confirm.addEventListener('close', () => { onConfirm = null; });
   }
 
   /* --- Aggiornamento --- */

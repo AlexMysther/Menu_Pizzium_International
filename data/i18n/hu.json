@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "Mégse",
     "orderAdd": "Hozzáadás",
     "orderRemove": "Eltávolítás",
     "orderTitle": "Rendelésem",

@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "キャンセル",
     "orderAdd": "追加",
     "orderRemove": "減らす",
     "orderTitle": "注文リスト",

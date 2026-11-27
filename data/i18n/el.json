@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "Ακύρωση",
     "orderAdd": "Προσθήκη",
     "orderRemove": "Αφαίρεση",
     "orderTitle": "Η παραγγελία μου",

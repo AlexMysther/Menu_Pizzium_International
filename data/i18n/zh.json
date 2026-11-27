@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "取消",
     "orderAdd": "添加",
     "orderRemove": "减少",
     "orderTitle": "我的点单",

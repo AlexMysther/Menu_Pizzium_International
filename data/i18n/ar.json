@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "إلغاء",
     "orderAdd": "أضف",
     "orderRemove": "إزالة",
     "orderTitle": "طلبي",

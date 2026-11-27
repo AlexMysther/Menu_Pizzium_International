@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "Откажи",
     "orderAdd": "Додај",
     "orderRemove": "Уклони",
     "orderTitle": "Моја поруџбина",

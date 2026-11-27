@@ -1,5 +1,6 @@
 {
   "ui": {
+    "orderCancel": "Anulează",
     "orderAdd": "Adaugă",
     "orderRemove": "Elimină",
     "orderTitle": "Comanda mea",
