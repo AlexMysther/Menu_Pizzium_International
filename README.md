@@ -131,6 +131,16 @@ Per questo `js/consent.js` mostra un banner alla prima visita (testo in `ui.cons
 
 `admin.html` (pannello staff, non pubblico) continua a caricare Firebase staticamente: non è rivolto ai clienti, non si pone il problema del consenso.
 
+## Il mio ordine
+
+Su ogni piatto c'è il pulsante **Aggiungi** (poi **− n +**): il cliente compone la sua lista mentre sfoglia il menu con le foto, e dalla barra in basso apre la schermata **Il mio ordine** da mostrare al cameriere, che lo segna sul palmare. Non c'è pagamento e non viene inviato niente: l'ordine resta in `localStorage` sul telefono del cliente e si cancella da solo dopo 4 ore (vedi `js/order.js`).
+
+- La schermata dell'ordine la legge il cameriere: nomi dei piatti e portate in **italiano**, scritti grandi, con sotto la traduzione nella lingua del cliente.
+- I piatti con più formati (birre 20/40cl, vini calice/bottiglia) chiedono il formato quando si aggiungono.
+- Alle pizze si propone il **cornicione ripieno di ricotta** (+ € 2,00), tranne a quelle vegane o senza lattosio (in automatico, dai `tags`) e a quelle con `"noCrustOption": true` in `items.json` (es. Piemonte, che il cornicione ripieno ce l'ha già, e il calzone).
+- Un piatto esaurito già nell'ordine compare barrato con "Esaurito" e non conta nel totale (solo se Firebase è attivo, cioè dopo il consenso).
+- I testi stanno nei file lingua (`ui.order*`).
+
 ## Lingue attualmente incluse
 
 Italiano, Inglese, Francese, Spagnolo, Portoghese, Tedesco, Olandese, Norvegese, Svedese, Rumeno, Ungherese, Croato, Sloveno, Serbo, Ceco, Slovacco, Polacco, Russo, Ucraino, Greco, Cinese, Giapponese, Coreano, Turco, Arabo, Ebraico — contenuto reale trascritto dal menu cartaceo Pizzium (menu invernale, 87 voci: antipasti, primi, secondi, contorni, baciate, pizze regionali e classiche (con calzone), insalate, dolci, bevande con birre/vini/cocktail/caffetteria).

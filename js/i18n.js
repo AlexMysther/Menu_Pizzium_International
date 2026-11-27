@@ -101,6 +101,11 @@ const I18N = (() => {
     try { localStorage.setItem(key, value); } catch (e) {}
   }
 
+  function storageRemove(key) {
+    delete memoryStore[key];
+    try { localStorage.removeItem(key); } catch (e) {}
+  }
+
   function savedLangCode() {
     return storageGet(STORAGE_KEY);
   }
@@ -179,6 +184,6 @@ const I18N = (() => {
   return {
     FALLBACK_LANG, loadLanguages, loadLangFile, getTranslations, combine,
     guessInitialLangCode, resolveInitialLangCode, savedLangCode, saveLangCode,
-    phoneLangCodes, phoneCountryLangCode, storageGet, storageSet, get, t
+    phoneLangCodes, phoneCountryLangCode, storageGet, storageSet, storageRemove, get, t
   };
 })();

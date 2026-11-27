@@ -112,6 +112,7 @@ async function init() {
   // Kept around (not just used for the fallback merge) so pizza names can
   // always show the Italian original alongside the active language.
   state.itDict = fallbackDict;
+  Order.load(items.map(it => it.id));
 
   const codes = languages.map(l => l.code);
   const initialLang = I18N.resolveInitialLangCode(codes);
@@ -147,6 +148,8 @@ async function init() {
     }
     renderCategoryPills();
     renderMenuList();
+    // Un piatto già nell'ordine può essere appena finito.
+    OrderUI.refresh();
   }, { holdBanner: help !== 'none' });
 
   // Mezzo secondo dopo che il menu è comparso: dietro all'aiuto il cliente
@@ -224,6 +227,7 @@ function applyLanguage(code, dict) {
   renderLangList();
   renderLegend();
   renderMenuList();
+  OrderUI.refresh();
 }
 
 function tr(path) {
@@ -455,10 +459,11 @@ function playSectionEnterAnimation() {
 // I formati "20cl"/"40cl" sono già neutri (solo cifre e unità di misura),
 // quindi passano invariati; "glass" e "bottle-75cl" invece sono codici che
 // vanno tradotti, non testo da mostrare così com'è.
-function variantLabel(label) {
-  if (label === 'glass') return tr('ui.glass');
+// dict: per l'ordine serve anche in italiano (lo legge il cameriere).
+function variantLabel(label, dict = state.dict) {
+  if (label === 'glass') return I18N.t(dict, 'ui.glass');
   const bottleMatch = label.match(/^bottle-(.+)$/);
-  if (bottleMatch) return `${tr('ui.bottle')} ${bottleMatch[1]}`;
+  if (bottleMatch) return `${I18N.t(dict, 'ui.bottle')} ${bottleMatch[1]}`;
   return label;
 }
 
@@ -573,12 +578,15 @@ function renderItem(item) {
     body.appendChild(desc);
   }
 
-  if (item.tags && item.tags.length) {
-    const tags = document.createElement('div');
-    tags.className = 'item-tags';
-    item.tags.forEach(code => tags.appendChild(tagMark(code)));
-    body.appendChild(tags);
-  }
+  // Ultima riga del piatto: bollini a sinistra, "Aggiungi" all'ordine a destra.
+  const foot = document.createElement('div');
+  foot.className = 'item-foot';
+  const tags = document.createElement('div');
+  tags.className = 'item-tags';
+  (item.tags || []).forEach(code => tags.appendChild(tagMark(code)));
+  foot.appendChild(tags);
+  foot.appendChild(OrderUI.renderControl(item));
+  body.appendChild(foot);
 
   wrap.appendChild(body);
   return wrap;
@@ -990,6 +998,7 @@ function closeInfoPanel() {
 
 function bindEvents() {
   el.langSwitchBtn.addEventListener('click', () => openLangPanel());
+  OrderUI.init();
   langSheet = Sheet.create(el.langSheet, {
     onClose: () => el.langSwitchBtn.setAttribute('aria-expanded', 'false')
   });

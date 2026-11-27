@@ -638,12 +638,269 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
   font-size: 16px;
   line-height: 1.5;
 }
-.item-tags {
+/* Ultima riga del piatto: bollini a sinistra, "Aggiungi" a destra. */
+.item-foot {
   grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap; /* schermi stretti: il pulsante va sotto i bollini */
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+  margin-top: 6px;
+}
+.item-tags {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* ---------- Il mio ordine ---------- */
+.order-ctrl {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+.order-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding-block: 0;
+  padding-inline: 12px 15px;
+  border: 1.5px solid var(--pill-border);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.order-add:hover, .order-add:active { background: #fdf3f3; }
+.order-ctrl--active {
+  background: var(--red);
+  color: #fff;
+  border-radius: 20px;
+}
+.order-step {
+  width: 44px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.order-step:disabled { opacity: .4; cursor: default; }
+.order-step-count {
+  min-width: 18px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+.order-ctrl--small .order-step { width: 40px; height: 34px; }
+.order-add:focus-visible, .order-step:focus-visible, .order-bar:focus-visible,
+.choice-option:focus-visible, .order-clear:focus-visible {
+  outline: 3px solid rgba(193,39,45,.35);
+  outline-offset: 2px;
+}
+
+/* Barra flottante sopra le schede in basso. */
+.order-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% - 24px);
+  max-width: 496px;
+  min-height: 54px;
+  margin: 0 auto 10px;
+  padding-block: 0;
+  padding-inline: 16px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,.22);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.order-bar[hidden] { display: none; }
+.order-bar-icon { position: relative; display: flex; }
+.order-bar-count {
+  position: absolute;
+  top: -7px;
+  inset-inline-end: -10px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-bar-label { flex: 1; }
+.order-bar-total { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.order-bar--bump { animation: order-bump .35s ease-out; }
+@keyframes order-bump { 35% { transform: scale(1.04); } }
+
+/* Pannello scelta: formato (birre, vini) o cornicione ripieno (pizze). */
+.choice-question {
+  margin: 0 4px 14px;
+  font-size: 16.5px;
+  color: var(--muted);
+}
+.choice-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.choice-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 1.5px solid var(--pill-border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--red);
+  font-size: 17px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.choice-option--primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.choice-option-price { white-space: nowrap; }
+
+/* Schermata dell'ordine: la legge il cameriere, nomi italiani grandi. */
+.sheet--tall, .sheet--tall .sheet-box {
+  max-height: 92vh;
+  max-height: 92dvh;
+}
+.sheet-title-icon { display: flex; color: var(--red); }
+.order-hint {
+  margin: 2px 0 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fdf3f3;
+  color: var(--red-dark);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.order-group {
+  margin: 18px 4px 2px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.order-lines { list-style: none; margin: 0; padding: 0; }
+.order-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #f1e0e0;
+}
+.order-qty {
+  flex-shrink: 0;
+  min-width: 38px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--red);
+}
+.order-line-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.order-line-name {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.order-line-detail { font-size: 15.5px; font-weight: 700; }
+.order-line-sub { font-size: 13.5px; color: var(--muted); }
+.order-badge {
+  align-self: flex-start;
   margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eee;
+  color: #555;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.order-line--sold-out .order-qty,
+.order-line--sold-out .order-line-name,
+.order-line--sold-out .order-line-detail,
+.order-line--sold-out .order-line-price {
+  text-decoration: line-through;
+  opacity: .5;
+}
+.order-line-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.order-line-price {
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 16px 4px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.order-total strong { font-size: 22px; color: var(--red); }
+.order-total-note { margin: 2px 4px 0; font-size: 13px; color: var(--muted); }
+.order-clear {
+  display: block;
+  min-height: 44px;
+  margin: 20px auto 2px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.order-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .order-bar--bump { animation: none; }
 }
 .item-tags .tag-leaf,
 .item-tags .tag-box { cursor: default; }

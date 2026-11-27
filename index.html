@@ -43,6 +43,42 @@
   </div>
 </dialog>
 
+<dialog class="sheet sheet--tall" id="orderSheet" aria-labelledby="orderSheetTitle">
+  <div class="sheet-box">
+    <div class="sheet-head">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <div class="sheet-titlebar">
+        <h2 class="sheet-title" id="orderSheetTitle">
+          <span class="sheet-title-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span id="orderSheetTitleText"></span>
+        </h2>
+        <button class="sheet-close" id="orderSheetClose" type="button" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body order-body" id="orderBody"></div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="choiceSheet" aria-labelledby="choiceSheetTitle">
+  <div class="sheet-box">
+    <div class="sheet-head">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <div class="sheet-titlebar">
+        <h2 class="sheet-title" id="choiceSheetTitle"><span id="choiceSheetTitleText"></span></h2>
+        <button class="sheet-close" id="choiceSheetClose" type="button" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <p class="choice-question" id="choiceQuestion"></p>
+      <div class="choice-options" id="choiceOptions"></div>
+    </div>
+  </div>
+</dialog>
+
 <div class="lang-notice" id="langNotice" role="status" hidden>
   <svg class="lang-notice-globe" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.6"/><path d="M2.75 12h18.5M12 2.75c2.5 2.6 3.75 5.68 3.75 9.25S14.5 18.65 12 21.25C9.5 18.65 8.25 15.57 8.25 12S9.5 5.35 12 2.75Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
   <span class="lang-notice-body">
@@ -90,6 +126,11 @@
 </main>
 
 <div class="bottom-fixed" id="bottomFixed">
+  <button class="order-bar" id="orderBar" type="button" hidden>
+    <span class="order-bar-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="order-bar-count" id="orderBarCount"></span></span>
+    <span class="order-bar-label" id="orderBarLabel"></span>
+    <span class="order-bar-total" id="orderBarTotal"></span>
+  </button>
   <p class="pizza-promo-bar" id="pizzaPromoBar" hidden></p>
   <nav class="bottom-tabs">
     <button class="bottom-tab active" id="tabMenuBtn" type="button" data-view="menu"></button>
@@ -122,6 +163,7 @@
 <script src="js/live-menu.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/sheet.js"></script>
+<script src="js/order.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
