@@ -788,6 +788,10 @@ function suggestedLangCodes() {
     if (code && available.includes(code) && !out.includes(code)) out.push(code);
   };
   const phone = I18N.phoneLangCodes();
+  // Telefono in italiano: è un cliente italiano, non serve suggerire
+  // niente. Senza questo compariva l'inglese, che Chrome e molti telefoni
+  // aggiungono da soli come seconda lingua.
+  if (phone[0] === I18N.FALLBACK_LANG) return [];
   phone.forEach(add);
   if (phone[0] === 'en') add(I18N.phoneCountryLangCode());
   if (phone[0] && !available.includes(phone[0])) add('en');
