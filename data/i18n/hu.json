@@ -98,7 +98,8 @@
     },
     "stracciatella": {
       "term": "Stracciatella",
-      "desc": "A burrata krémes belseje: sajtszálak tejszínben. Tejet tartalmaz."
+      "desc": "A burrata krémes belseje: sajtszálak tejszínben. Tejet tartalmaz.",
+      "match": ["stracciatella", "stracciatellával"]
     },
     "burrata": {
       "term": "Burrata",
@@ -107,7 +108,7 @@
     "ricotta": {
       "term": "Ricotta",
       "desc": "Friss, enyhén édes tejtermék savóból. Tejet tartalmaz.",
-      "match": ["tehéntejricottával", "tehéntejricotta", "ricotta"]
+      "match": ["tehéntejricottával", "tehéntejricotta", "ricotta", "ricottával"]
     },
     "grana-padano": {
       "term": "Grana Padano",
@@ -252,7 +253,7 @@
     },
     "caponatina-siciliana": {
       "name": "Szicíliai caponatina",
-      "desc": "Padlizsán, sült paradicsom, taggiasca olajbogyó, kapribogyó és fenyőmag"
+      "desc": "Padlizsán, sült paradicsom, taggiasca olívabogyó, kapribogyó és fenyőmag"
     },
     "baciata-cotto": {
       "name": "Baciata főtt sonkával és fior di latte-val"

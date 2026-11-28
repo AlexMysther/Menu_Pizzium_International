@@ -98,7 +98,8 @@
     },
     "stracciatella": {
       "term": "Stracciatella",
-      "desc": "Kremowe wnętrze burraty: nitki sera w śmietance. Zawiera mleko."
+      "desc": "Kremowe wnętrze burraty: nitki sera w śmietance. Zawiera mleko.",
+      "match": ["stracciatella", "stracciatellą"]
     },
     "burrata": {
       "term": "Burrata",

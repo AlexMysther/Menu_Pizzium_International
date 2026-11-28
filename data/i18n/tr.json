@@ -98,7 +98,8 @@
     },
     "stracciatella": {
       "term": "Stracciatella",
-      "desc": "Burrata'nın kremsi içi: kaymak içinde peynir telleri. Süt içerir."
+      "desc": "Burrata'nın kremsi içi: kaymak içinde peynir telleri. Süt içerir.",
+      "match": ["stracciatella", "stracciatellası"]
     },
     "burrata": {
       "term": "Burrata",
@@ -251,7 +252,7 @@
     },
     "caponatina-siciliana": {
       "name": "Sicilya caponatina",
-      "desc": "Patlıcan, fırınlanmış domates, taggiasca zeytin, kapari ve çam fıstığı"
+      "desc": "Patlıcan, fırınlanmış domates, taggiasca zeytini, kapari ve çam fıstığı"
     },
     "baciata-cotto": {
       "name": "Pişmiş jambon ve fior di latte'li baciata"
@@ -333,7 +334,7 @@
     },
     "bufalina-senza-lattosio": {
       "name": "Laktozsuz Bufalina",
-      "desc": "Soyulmuş domates, laktozsuz manda mozzarellası, sızma zeytinyağı, fesleğen"
+      "desc": "Soyulmuş domates, laktozsuz bufala mozzarella, sızma zeytinyağı, fesleğen"
     },
     "marinara-pizzium": {
       "name": "Pizzium Usulü Marinara",

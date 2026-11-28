@@ -110,7 +110,8 @@
     },
     "grana-padano": {
       "term": "Grana Padano",
-      "desc": "Lange gereifter Hartkäse, körnig und würzig. Enthält Milch."
+      "desc": "Lange gereifter Hartkäse, körnig und würzig. Enthält Milch.",
+      "match": ["grana padano", "grana-padano"]
     },
     "pecorino": {
       "term": "Pecorino Romano",

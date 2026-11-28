@@ -118,7 +118,8 @@
     },
     "pecorino": {
       "term": "Pecorino Romano",
-      "desc": "Sir iz ovčjega mleka, slan in zorjen. Vsebuje mleko."
+      "desc": "Sir iz ovčjega mleka, slan in zorjen. Vsebuje mleko.",
+      "match": ["pecorino", "pecorina"]
     },
     "gorgonzola": {
       "term": "Gorgonzola",
@@ -260,7 +261,7 @@
     },
     "caponatina-siciliana": {
       "name": "Sicilijanska caponatina",
-      "desc": "Jajčevci, pečen paradižnik, taggiasca olive, kapre in pinjole"
+      "desc": "Jajčevci, pečen paradižnik, olive taggiasca, kapre in pinjole"
     },
     "baciata-cotto": {
       "name": "Baciata s kuhano šunko in fior di latte"
@@ -342,7 +343,7 @@
     },
     "bufalina-senza-lattosio": {
       "name": "Bufalina brez laktoze",
-      "desc": "Olupljeni paradižnik, brezlaktozna mozzarella iz bivolje mleka, ekstra deviško oljčno olje, bazilika"
+      "desc": "Olupljeni paradižnik, bivolja mocarela brez laktoze, ekstra deviško oljčno olje, bazilika"
     },
     "marinara-pizzium": {
       "name": "Marinara po Pizziumovo",

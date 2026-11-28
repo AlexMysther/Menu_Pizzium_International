@@ -118,7 +118,8 @@
     },
     "pecorino": {
       "term": "Pecorino Romano",
-      "desc": "Sýr z ovčího mléka, slaný a zrající. Obsahuje mléko."
+      "desc": "Sýr z ovčího mléka, slaný a zrající. Obsahuje mléko.",
+      "match": ["pecorino", "pecorina"]
     },
     "gorgonzola": {
       "term": "Gorgonzola",
@@ -341,7 +342,7 @@
     },
     "bufalina-senza-lattosio": {
       "name": "Bufalina bez laktózy",
-      "desc": "Loupená rajčata, bezlaktózová mozzarella z buvolího mléka, extra panenský olivový olej, bazalka"
+      "desc": "Loupená rajčata, bezlaktózová buvolí mozzarella, extra panenský olivový olej, bazalka"
     },
     "marinara-pizzium": {
       "name": "Marinara podle Pizzia",
