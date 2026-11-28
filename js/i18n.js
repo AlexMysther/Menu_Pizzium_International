@@ -6,8 +6,23 @@
 const I18N = (() => {
   const FALLBACK_LANG = 'it';
 
+  // La stessa versione scritta nel link a questo file (index.html,
+  // "js/i18n.js?v=..."): così anche i JSON del menu e delle traduzioni si
+  // scaricano nuovi dopo una pubblicazione, invece di restare in cache.
+  const ASSET_VERSION = (() => {
+    try {
+      return new URL(document.currentScript.src).searchParams.get('v') || '';
+    } catch (e) {
+      return '';
+    }
+  })();
+
+  function versioned(path) {
+    return ASSET_VERSION ? `${path}?v=${encodeURIComponent(ASSET_VERSION)}` : path;
+  }
+
   async function fetchJSON(path) {
-    const res = await fetch(path);
+    const res = await fetch(versioned(path));
     if (!res.ok) throw new Error(`Failed to load ${path}`);
     return res.json();
   }
@@ -182,7 +197,7 @@ const I18N = (() => {
   }
 
   return {
-    FALLBACK_LANG, loadLanguages, loadLangFile, getTranslations, combine,
+    FALLBACK_LANG, versioned, loadLanguages, loadLangFile, getTranslations, combine,
     guessInitialLangCode, resolveInitialLangCode, savedLangCode, saveLangCode,
     phoneLangCodes, phoneCountryLangCode, storageGet, storageSet, storageRemove, get, t
   };

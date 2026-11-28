@@ -2,12 +2,12 @@
  * "Il mio ordine".
  *
  * Il cliente aggiunge i piatti mentre sfoglia il menu (con le foto), poi
- * mostra la schermata dell'ordine al cameriere, che li segna sul palmare.
+ * mostra la schermata dell'ordine allo staff di sala, che li segna sul palmare.
  * Non c'è pagamento e non viene inviato niente a nessuno: l'ordine resta
  * solo sul telefono del cliente (localStorage) e si cancella da solo dopo
  * ORDER_TTL_MS, così chi torna un altro giorno non ritrova la lista vecchia.
  *
- * La schermata dell'ordine la legge il cameriere: i nomi dei piatti e le
+ * La schermata dell'ordine la legge lo staff di sala: i nomi dei piatti e le
  * portate sono in italiano, scritti grandi; sotto, più piccola, la
  * traduzione nella lingua del cliente. Niente prezzi né totale, né qui né
  * nella barra in basso: il cliente non deve sentirsi sotto pressione
@@ -333,7 +333,7 @@ const OrderUI = (() => {
     if (wasHidden !== ui.bar.hidden) syncBottomFixedHeight();
   }
 
-  /* --- Schermata dell'ordine (da mostrare al cameriere) --- */
+  /* --- Schermata dell'ordine (da mostrare allo staff di sala) --- */
 
   function openOrderScreen() {
     closeGloss();
@@ -412,7 +412,7 @@ const OrderUI = (() => {
 
     const qty = document.createElement('span');
     qty.className = 'order-qty';
-    qty.dir = 'ltr'; // "2×" anche in arabo ed ebraico: lo legge il cameriere
+    qty.dir = 'ltr'; // "2×" anche in arabo ed ebraico: lo legge lo staff di sala
     qty.textContent = `${line.qty}×`;
 
     const main = document.createElement('div');

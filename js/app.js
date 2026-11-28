@@ -100,8 +100,8 @@ async function init() {
 
   const [languages, categories, items, fallbackDict, guessDict] = await Promise.all([
     I18N.loadLanguages(),
-    fetch('data/menu/categories.json').then(r => r.json()),
-    fetch('data/menu/items.json').then(r => r.json()),
+    fetch(I18N.versioned('data/menu/categories.json')).then(r => r.json()),
+    fetch(I18N.versioned('data/menu/items.json')).then(r => r.json()),
     I18N.loadLangFile(I18N.FALLBACK_LANG),
     needsOverride ? I18N.loadLangFile(guessCode).catch(() => null) : Promise.resolve(null)
   ]);
@@ -459,7 +459,7 @@ function playSectionEnterAnimation() {
 // I formati "20cl"/"40cl" sono già neutri (solo cifre e unità di misura),
 // quindi passano invariati; "glass" e "bottle-75cl" invece sono codici che
 // vanno tradotti, non testo da mostrare così com'è.
-// dict: per l'ordine serve anche in italiano (lo legge il cameriere).
+// dict: per l'ordine serve anche in italiano (lo legge lo staff di sala).
 function variantLabel(label, dict = state.dict) {
   if (label === 'glass') return I18N.t(dict, 'ui.glass');
   const bottleMatch = label.match(/^bottle-(.+)$/);
@@ -998,10 +998,16 @@ function closeInfoPanel() {
 
 function bindEvents() {
   el.langSwitchBtn.addEventListener('click', () => openLangPanel());
-  OrderUI.init();
   langSheet = Sheet.create(el.langSheet, {
     onClose: () => el.langSwitchBtn.setAttribute('aria-expanded', 'false')
   });
+  // Se l'ordine si rompe (es. file vecchi in cache subito dopo una
+  // pubblicazione), il resto del menu deve continuare a funzionare.
+  try {
+    OrderUI.init();
+  } catch (e) {
+    console.error('Il mio ordine non disponibile:', e);
+  }
   bindLangNotice();
 
   el.infoBtn.addEventListener('click', () => {

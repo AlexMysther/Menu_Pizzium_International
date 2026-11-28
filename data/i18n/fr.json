@@ -5,7 +5,7 @@
     "orderRemove": "Retirer",
     "orderTitle": "Ma commande",
     "orderView": "Voir la commande",
-    "orderShowWaiter": "Montrez cet écran au serveur",
+    "orderShowWaiter": "Montrez cet écran au personnel de salle",
     "orderClear": "Vider la commande",
     "orderClearConfirm": "Vider votre commande ?",
     "orderEmpty": "Votre commande est vide. Touchez « Ajouter » sur un plat pour l'inclure.",

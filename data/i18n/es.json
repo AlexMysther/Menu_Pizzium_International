@@ -5,7 +5,7 @@
     "orderRemove": "Quitar",
     "orderTitle": "Mi pedido",
     "orderView": "Ver pedido",
-    "orderShowWaiter": "Muestra esta pantalla al camarero",
+    "orderShowWaiter": "Muestra esta pantalla al personal de sala",
     "orderClear": "Vaciar pedido",
     "orderClearConfirm": "¿Vaciar tu pedido?",
     "orderEmpty": "Tu pedido está vacío. Toca «Añadir» en un plato para incluirlo.",
