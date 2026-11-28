@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Verfügbarkeit in Echtzeit",
+    "consentBody": "Um Ihnen sofort zu zeigen, ob ein Gericht ausverkauft ist oder vom Küchenchef empfohlen wird, verbindet sich diese Website mit Google Firebase: Ihr Browser sendet Ihre IP-Adresse an Google. Wenn Sie ablehnen, funktioniert das Menü trotzdem ganz normal.",
+    "consentAccept": "Akzeptieren",
+    "consentDecline": "Ablehnen",
+    "consentLearnMore": "Mehr erfahren",
+    "privacyLinkLabel": "Datenschutz und Einwilligung",
     "orderCancel": "Abbrechen",
     "orderAdd": "Hinzufügen",
     "orderRemove": "Entfernen",

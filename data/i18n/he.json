@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "זמינות בזמן אמת",
+    "consentBody": "כדי להראות לכם מיד אם מנה אזלה או מומלצת על ידי השף, האתר מתחבר ל־Google Firebase: הדפדפן שלכם ישלח את כתובת ה־IP שלכם ל־Google. אם תסרבו, התפריט ימשיך לעבוד כרגיל.",
+    "consentAccept": "אישור",
+    "consentDecline": "סירוב",
+    "consentLearnMore": "מידע נוסף",
+    "privacyLinkLabel": "פרטיות והסכמה",
     "orderCancel": "ביטול",
     "orderAdd": "הוספה",
     "orderRemove": "הסרה",
@@ -335,7 +341,7 @@
       "desc": "עגבניות מקולפות, פיור די לטה, פיזור של גרנה פדנו DOP, שמן זית כתית מעולה, בזיליקום"
     },
     "margherita-wurstel": {
-      "name": "Margherita Würstel",
+      "name": "מרגריטה עם נקניקיות",
       "desc": "עגבניות מקולפות, פיור די לטה, וירשטל, שמן זית כתית מעולה, בזיליקום"
     },
     "margherita-vegana": {
@@ -359,7 +365,7 @@
       "desc": "פיור די לטה, פרובולה מוקטרת, גורגונזולה דולצ'ה DOP, שבבי גרנה פדנו DOP, שמן זית כתית מעולה, בזיליקום"
     },
     "capricciosa-special": {
-      "name": "Capricciosa Special",
+      "name": "קפריצ'וזה ספיישל",
       "desc": "עגבניות מקולפות, פיור די לטה, פרושוטו קוטו איכותי צלוי על אש עצים Lorenzi, ארטישוק בשמן, פטריות קרדונצ'לי, זיתי טג'סקה, שמן זית כתית מעולה, בזיליקום"
     },
     "diavola": {
@@ -451,7 +457,7 @@
       "desc": "בירה אדומה בסגנון בלגי, פירותית ומתובלת"
     },
     "ichnusa-non-filtrata": {
-      "name": "Ichnusa Non Filtrata",
+      "name": "Ichnusa Non Filtrata (לא מסוננת)",
       "desc": "פירותית עם ניחוחות כשות"
     },
     "moretti-baffo-oro": {
@@ -486,14 +492,14 @@
       "name": "ג'ין טוניק"
     },
     "prosecco-soligo": {
-      "name": "Prosecco DOC"
+      "name": "פרוסקו DOC"
     },
     "pecorino-terre-chieti": {
       "name": "פקורינו טרה די קייטי",
       "desc": "Tratturo Spinelli, אברוצו"
     },
     "picco-angelo-falanghina": {
-      "name": "Picco dell'Angelo Falanghina IGT"
+      "name": "Picco dell'Angelo פלנגינה IGT"
     },
     "primitivo-rosato": {
       "name": "פרימיטיבו רוזטו פוליה IGP",
@@ -504,7 +510,7 @@
       "desc": "Tratturo Spinelli, אברוצו"
     },
     "vallone-negroamaro": {
-      "name": "Vallone Versante Negroamaro IGP"
+      "name": "Vallone Versante נגרואמארו IGP"
     },
     "lavazza-caffe": {
       "name": "קפה לוואצה"

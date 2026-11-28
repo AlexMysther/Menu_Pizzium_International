@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "التوفر في الوقت الفعلي",
+    "consentBody": "لنُظهر لك فورًا ما إذا كان الطبق قد نفد أو يوصي به الشيف، يتصل هذا الموقع بخدمة Google Firebase: سيرسل متصفحك عنوان IP الخاص بك إلى Google. إذا رفضت، تبقى القائمة تعمل بشكل طبيعي.",
+    "consentAccept": "قبول",
+    "consentDecline": "رفض",
+    "consentLearnMore": "معرفة المزيد",
+    "privacyLinkLabel": "الخصوصية والموافقة",
     "orderCancel": "إلغاء",
     "orderAdd": "أضف",
     "orderRemove": "إزالة",
@@ -335,7 +341,7 @@
       "desc": "طماطم مقشرة، فيور دي لاتيه، رشة جبن غرانا بادانو DOP، زيت زيتون بكر ممتاز، ريحان"
     },
     "margherita-wurstel": {
-      "name": "Margherita Würstel",
+      "name": "مارغريتا بالنقانق",
       "desc": "طماطم مقشرة، فيور دي لاتيه، نقانق فورستل، زيت زيتون بكر ممتاز، ريحان"
     },
     "margherita-vegana": {
@@ -359,7 +365,7 @@
       "desc": "فيور دي لاتيه، بروفولا مدخنة، جبن غورغونزولا دولتشي DOP، رقائق جبن غرانا بادانو DOP، زيت زيتون بكر ممتاز، ريحان"
     },
     "capricciosa-special": {
-      "name": "Capricciosa Special",
+      "name": "كابريتشوزا سبيشال",
       "desc": "طماطم مقشرة، فيور دي لاتيه، لحم خنزير مطبوخ عالي الجودة مشوي على الفحم، خرشوف بالزيت، فطر كاردونسيلي، زيتون تاجاسكا، زيت زيتون بكر ممتاز، ريحان"
     },
     "diavola": {
@@ -471,7 +477,7 @@
       "name": "كامباري شبريتز"
     },
     "mondoro-hugo-spritz": {
-      "name": "Mondoro Hugo Spritz"
+      "name": "Mondoro هوغو شبريتز"
     },
     "americano-cocktail": {
       "name": "أمريكانو"
@@ -486,14 +492,14 @@
       "name": "جين تونيك"
     },
     "prosecco-soligo": {
-      "name": "Prosecco DOC"
+      "name": "بروسيكو DOC"
     },
     "pecorino-terre-chieti": {
       "name": "بيكورينو تيري دي كييتي",
       "desc": "تراتورو سبينيلي، أبروتزو"
     },
     "picco-angelo-falanghina": {
-      "name": "Picco dell'Angelo Falanghina IGT"
+      "name": "Picco dell'Angelo فالانغينا IGT"
     },
     "primitivo-rosato": {
       "name": "بريميتيفو روزاتو بوليا IGP",
@@ -504,7 +510,7 @@
       "desc": "تراتورو سبينيلي، أبروتزو"
     },
     "vallone-negroamaro": {
-      "name": "Vallone Versante Negroamaro IGP"
+      "name": "Vallone Versante نيغروأمارو IGP"
     },
     "lavazza-caffe": {
       "name": "قهوة لافاتسا"

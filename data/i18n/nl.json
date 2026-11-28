@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Beschikbaarheid in realtime",
+    "consentBody": "Om je meteen te laten zien of een gerecht uitverkocht is of door de chef wordt aanbevolen, maakt deze site verbinding met Google Firebase: je browser stuurt je IP-adres naar Google. Als je weigert, werkt het menu gewoon normaal.",
+    "consentAccept": "Accepteren",
+    "consentDecline": "Weigeren",
+    "consentLearnMore": "Meer informatie",
+    "privacyLinkLabel": "Privacy en toestemming",
     "orderCancel": "Annuleren",
     "orderAdd": "Toevoegen",
     "orderRemove": "Verwijderen",

@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Disponibilidade em tempo real",
+    "consentBody": "Para lhe mostrar de imediato se um prato está esgotado ou é recomendado pelo chef, este site liga-se ao Google Firebase: o seu navegador enviará o seu endereço IP à Google. Se recusar, o menu funciona normalmente.",
+    "consentAccept": "Aceitar",
+    "consentDecline": "Recusar",
+    "consentLearnMore": "Saber mais",
+    "privacyLinkLabel": "Privacidade e consentimento",
     "orderCancel": "Cancelar",
     "orderAdd": "Adicionar",
     "orderRemove": "Remover",

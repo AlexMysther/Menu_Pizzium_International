@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "实时供应情况",
+    "consentBody": "为了即时显示菜品是否售罄或为主厨推荐，本网站会连接 Google Firebase：您的浏览器将向 Google 发送您的 IP 地址。如果您拒绝，菜单仍可正常使用。",
+    "consentAccept": "接受",
+    "consentDecline": "拒绝",
+    "consentLearnMore": "了解更多",
+    "privacyLinkLabel": "隐私与同意",
     "orderCancel": "取消",
     "orderAdd": "添加",
     "orderRemove": "减少",
@@ -335,7 +341,7 @@
       "desc": "去皮番茄、牛奶马苏里拉芝士、撒帕达诺干酪DOP粉、特级初榨橄榄油、罗勒"
     },
     "margherita-wurstel": {
-      "name": "Margherita Würstel",
+      "name": "维也纳香肠玛格丽塔",
       "desc": "去皮番茄、牛奶马苏里拉芝士、维也纳香肠、特级初榨橄榄油、罗勒"
     },
     "margherita-vegana": {
@@ -359,7 +365,7 @@
       "desc": "牛奶马苏里拉芝士、烟熏波萝伏洛芝士、甜味戈贡佐拉奶酪DOP、帕达诺干酪DOP薄片、特级初榨橄榄油、罗勒"
     },
     "capricciosa-special": {
-      "name": "Capricciosa Special",
+      "name": "特制卡布里乔莎",
       "desc": "去皮番茄、牛奶马苏里拉芝士、木炭烤制高品质熟火腿、油浸洋蓟、皇帝蘑菇、塔贾斯卡橄榄、特级初榨橄榄油、罗勒"
     },
     "diavola": {
@@ -486,14 +492,14 @@
       "name": "金汤力"
     },
     "prosecco-soligo": {
-      "name": "Prosecco DOC"
+      "name": "普罗塞克DOC"
     },
     "pecorino-terre-chieti": {
       "name": "佩科里诺 基耶蒂产区",
       "desc": "Tratturo Spinelli酒庄，阿布鲁佐"
     },
     "picco-angelo-falanghina": {
-      "name": "Picco dell'Angelo Falanghina IGT"
+      "name": "Picco dell'Angelo 法兰吉娜IGT"
     },
     "primitivo-rosato": {
       "name": "普利亚普里米蒂沃桃红IGP",
@@ -504,7 +510,7 @@
       "desc": "Tratturo Spinelli酒庄，阿布鲁佐"
     },
     "vallone-negroamaro": {
-      "name": "Vallone Versante Negroamaro IGP"
+      "name": "Vallone Versante 黑曼罗IGP"
     },
     "lavazza-caffe": {
       "name": "Lavazza咖啡"

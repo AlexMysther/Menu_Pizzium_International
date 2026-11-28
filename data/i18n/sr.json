@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Доступност у реалном времену",
+    "consentBody": "Да бисмо вам одмах показали да ли је неко јело распродато или га препоручује кувар, овај сајт се повезује са Google Firebase-ом: ваш прегледач ће послати вашу IP адресу Google-у. Ако одбијете, мени и даље ради нормално.",
+    "consentAccept": "Прихвати",
+    "consentDecline": "Одбиј",
+    "consentLearnMore": "Сазнајте више",
+    "privacyLinkLabel": "Приватност и сагласност",
     "orderCancel": "Откажи",
     "orderAdd": "Додај",
     "orderRemove": "Уклони",
@@ -335,7 +341,7 @@
       "desc": "Огуљени парадајз, фиор ди лате, посип од сира грана падано DOP, маслиново уље екстра девичанско, босиљак"
     },
     "margherita-wurstel": {
-      "name": "Margherita Würstel",
+      "name": "Маргарита са виршлом",
       "desc": "Огуљени парадајз, фиор ди лате, виршла, маслиново уље екстра девичанско, босиљак"
     },
     "margherita-vegana": {
@@ -359,7 +365,7 @@
       "desc": "Фиор ди лате, димљена провола, горгонзола долче DOP, листићи сира грана падано DOP, маслиново уље екстра девичанско, босиљак"
     },
     "capricciosa-special": {
-      "name": "Capricciosa Special",
+      "name": "Капричоза спешал",
       "desc": "Огуљени парадајз, фиор ди лате, врхунска кувана шунка печена на жару Lorenzi, артичоке у уљу, печурке кардончели, маслине тађаска, маслиново уље екстра девичанско, босиљак"
     },
     "diavola": {
@@ -451,7 +457,7 @@
       "desc": "Црвено пиво белгијског стила, воћно и зачинско"
     },
     "ichnusa-non-filtrata": {
-      "name": "Ichnusa Non Filtrata",
+      "name": "Ichnusa Non Filtrata (нефилтрирано)",
       "desc": "Воћно, са мирисом хмеља"
     },
     "moretti-baffo-oro": {
@@ -465,46 +471,46 @@
       "name": "Crodino XL"
     },
     "aperol-spritz": {
-      "name": "Aperol Spritz"
+      "name": "Аперол шприц"
     },
     "campari-spritz": {
-      "name": "Campari Spritz"
+      "name": "Кампари шприц"
     },
     "mondoro-hugo-spritz": {
-      "name": "Mondoro Hugo Spritz"
+      "name": "Mondoro Хуго шприц"
     },
     "americano-cocktail": {
-      "name": "Americano"
+      "name": "Американо"
     },
     "negroni": {
-      "name": "Negroni"
+      "name": "Негрони"
     },
     "milano-torino": {
-      "name": "Milano-Torino"
+      "name": "Милано-Торино"
     },
     "gin-tonic": {
       "name": "Џин тоник"
     },
     "prosecco-soligo": {
-      "name": "Prosecco DOC"
+      "name": "Просеко DOC"
     },
     "pecorino-terre-chieti": {
-      "name": "Pecorino Terre di Chieti",
-      "desc": "Tratturo Spinelli, Abruzzo"
+      "name": "Пекорино Тере ди Кјети",
+      "desc": "Tratturo Spinelli, Абруцо"
     },
     "picco-angelo-falanghina": {
-      "name": "Picco dell'Angelo Falanghina IGT"
+      "name": "Picco dell'Angelo Фалангина IGT"
     },
     "primitivo-rosato": {
-      "name": "Primitivo Rosato Puglia IGP",
-      "desc": "A Mano, Puglia"
+      "name": "Примитиво Розато Пулија IGP",
+      "desc": "A Mano, Пулија"
     },
     "montepulciano-abruzzo": {
-      "name": "Montepulciano d'Abruzzo DOC",
-      "desc": "Tratturo Spinelli, Abruzzo"
+      "name": "Монтепулчано д'Абруцо DOC",
+      "desc": "Tratturo Spinelli, Абруцо"
     },
     "vallone-negroamaro": {
-      "name": "Vallone Versante Negroamaro IGP"
+      "name": "Vallone Versante Негроамаро IGP"
     },
     "lavazza-caffe": {
       "name": "Кафа Lavazza"

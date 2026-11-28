@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Dostupnost v reálném čase",
+    "consentBody": "Abychom vám hned ukázali, zda je jídlo vyprodané nebo doporučené šéfkuchařem, připojuje se tento web ke Google Firebase: váš prohlížeč odešle vaši IP adresu společnosti Google. Pokud odmítnete, menu funguje normálně.",
+    "consentAccept": "Přijmout",
+    "consentDecline": "Odmítnout",
+    "consentLearnMore": "Více informací",
+    "privacyLinkLabel": "Soukromí a souhlas",
     "orderCancel": "Zrušit",
     "orderAdd": "Přidat",
     "orderRemove": "Odebrat",

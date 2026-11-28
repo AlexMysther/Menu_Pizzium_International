@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Valós idejű elérhetőség",
+    "consentBody": "Hogy azonnal lássa, ha egy étel elfogyott vagy a séf ajánlja, ez az oldal a Google Firebase-hez csatlakozik: a böngészője elküldi az IP-címét a Google-nek. Ha elutasítja, az étlap ugyanúgy működik.",
+    "consentAccept": "Elfogadom",
+    "consentDecline": "Elutasítom",
+    "consentLearnMore": "További információ",
+    "privacyLinkLabel": "Adatvédelem és hozzájárulás",
     "orderCancel": "Mégse",
     "orderAdd": "Hozzáadás",
     "orderRemove": "Eltávolítás",

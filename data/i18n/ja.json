@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "リアルタイムの提供状況",
+    "consentBody": "料理の売り切れやシェフのおすすめをすぐにお知らせするため、このサイトは Google Firebase に接続します。お使いのブラウザから IP アドレスが Google に送信されます。拒否してもメニューは通常どおりご利用いただけます。",
+    "consentAccept": "同意する",
+    "consentDecline": "拒否する",
+    "consentLearnMore": "詳しく見る",
+    "privacyLinkLabel": "プライバシーと同意",
     "orderCancel": "キャンセル",
     "orderAdd": "追加",
     "orderRemove": "減らす",
@@ -336,7 +342,7 @@
       "desc": "ホールトマト、フィオル・ディ・ラッテ、グラナ・パダーノDOPのパウダー、エキストラバージンオリーブオイル、バジル"
     },
     "margherita-wurstel": {
-      "name": "Margherita Würstel",
+      "name": "ソーセージのマルゲリータ",
       "desc": "ホールトマト、フィオル・ディ・ラッテ、ヴルストソーセージ、エキストラバージンオリーブオイル、バジル"
     },
     "margherita-vegana": {
@@ -360,7 +366,7 @@
       "desc": "フィオル・ディ・ラッテ、燻製プロヴォラチーズ、ゴルゴンゾーラ・ドルチェDOP、グラナ・パダーノDOPの削り、エキストラバージンオリーブオイル、バジル"
     },
     "capricciosa-special": {
-      "name": "Capricciosa Special",
+      "name": "カプリチョーザ・スペシャル",
       "desc": "ホールトマト、フィオル・ディ・ラッテ、炭火焼きの上質なコットハム、アーティチョークのオイル漬け、エリンギ、タジャスカオリーブ、エキストラバージンオリーブオイル、バジル"
     },
     "diavola": {
@@ -487,14 +493,14 @@
       "name": "ジントニック"
     },
     "prosecco-soligo": {
-      "name": "Prosecco DOC"
+      "name": "プロセッコ DOC"
     },
     "pecorino-terre-chieti": {
       "name": "ペコリーノ・テッレ・ディ・キエーティ",
       "desc": "トラットゥーロ・スピネッリ、アブルッツォ州"
     },
     "picco-angelo-falanghina": {
-      "name": "Picco dell'Angelo Falanghina IGT"
+      "name": "ピッコ・デッランジェロ・ファランギーナ IGT"
     },
     "primitivo-rosato": {
       "name": "プリミティーヴォ・ロザート・プーリア IGP",
@@ -505,7 +511,7 @@
       "desc": "トラットゥーロ・スピネッリ、アブルッツォ州"
     },
     "vallone-negroamaro": {
-      "name": "Vallone Versante Negroamaro IGP"
+      "name": "ヴァッローネ・ヴェルサンテ・ネグロアマーロ IGP"
     },
     "lavazza-caffe": {
       "name": "ラバッツァ コーヒー"

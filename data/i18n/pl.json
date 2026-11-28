@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Dostępność na bieżąco",
+    "consentBody": "Aby od razu pokazać, czy danie jest wyprzedane lub polecane przez szefa kuchni, ta strona łączy się z Google Firebase: Twoja przeglądarka wyśle Twój adres IP do Google. Jeśli odmówisz, menu nadal działa normalnie.",
+    "consentAccept": "Akceptuj",
+    "consentDecline": "Odrzuć",
+    "consentLearnMore": "Dowiedz się więcej",
+    "privacyLinkLabel": "Prywatność i zgoda",
     "orderCancel": "Anuluj",
     "orderAdd": "Dodaj",
     "orderRemove": "Usuń",

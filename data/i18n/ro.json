@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Disponibilitate în timp real",
+    "consentBody": "Pentru a-ți arăta imediat dacă un preparat este epuizat sau recomandat de bucătar, acest site se conectează la Google Firebase: browserul tău va trimite adresa ta IP către Google. Dacă refuzi, meniul funcționează normal.",
+    "consentAccept": "Accept",
+    "consentDecline": "Refuz",
+    "consentLearnMore": "Află mai multe",
+    "privacyLinkLabel": "Confidențialitate și consimțământ",
     "orderCancel": "Anulează",
     "orderAdd": "Adaugă",
     "orderRemove": "Elimină",

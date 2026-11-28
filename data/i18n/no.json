@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Tilgjengelighet i sanntid",
+    "consentBody": "For å vise deg med en gang om en rett er utsolgt eller anbefalt av kokken, kobler dette nettstedet seg til Google Firebase: nettleseren din sender IP-adressen din til Google. Hvis du avslår, fungerer menyen som vanlig.",
+    "consentAccept": "Godta",
+    "consentDecline": "Avslå",
+    "consentLearnMore": "Les mer",
+    "privacyLinkLabel": "Personvern og samtykke",
     "orderCancel": "Avbryt",
     "orderAdd": "Legg til",
     "orderRemove": "Fjern",

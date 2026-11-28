@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Dostupnost u stvarnom vremenu",
+    "consentBody": "Kako bismo vam odmah pokazali je li neko jelo rasprodano ili ga preporučuje kuhar, ova se stranica povezuje s Google Firebaseom: vaš preglednik poslat će vašu IP adresu Googleu. Ako odbijete, jelovnik i dalje normalno radi.",
+    "consentAccept": "Prihvati",
+    "consentDecline": "Odbij",
+    "consentLearnMore": "Saznajte više",
+    "privacyLinkLabel": "Privatnost i privola",
     "orderCancel": "Odustani",
     "orderAdd": "Dodaj",
     "orderRemove": "Ukloni",

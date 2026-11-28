@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Tillgänglighet i realtid",
+    "consentBody": "För att direkt visa dig om en rätt är slutsåld eller rekommenderad av kocken ansluter den här webbplatsen till Google Firebase: din webbläsare skickar din IP-adress till Google. Om du avböjer fungerar menyn ändå som vanligt.",
+    "consentAccept": "Godkänn",
+    "consentDecline": "Avböj",
+    "consentLearnMore": "Läs mer",
+    "privacyLinkLabel": "Integritet och samtycke",
     "orderCancel": "Avbryt",
     "orderAdd": "Lägg till",
     "orderRemove": "Ta bort",

@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "실시간 제공 현황",
+    "consentBody": "요리의 품절 여부나 셰프 추천 메뉴를 바로 보여 드리기 위해 이 사이트는 Google Firebase에 연결됩니다. 브라우저가 IP 주소를 Google에 전송합니다. 거부하셔도 메뉴는 정상적으로 이용하실 수 있습니다.",
+    "consentAccept": "동의",
+    "consentDecline": "거부",
+    "consentLearnMore": "자세히 보기",
+    "privacyLinkLabel": "개인정보 및 동의",
     "orderCancel": "취소",
     "orderAdd": "추가",
     "orderRemove": "빼기",
@@ -336,7 +342,7 @@
       "desc": "홀토마토, 피오르 디 라테, 그라나 파다노 DOP 가루, 엑스트라 버진 올리브오일, 바질"
     },
     "margherita-wurstel": {
-      "name": "Margherita Würstel",
+      "name": "소시지 마르게리타",
       "desc": "홀토마토, 피오르 디 라테, 뷔르스텔 소시지, 엑스트라 버진 올리브오일, 바질"
     },
     "margherita-vegana": {
@@ -360,7 +366,7 @@
       "desc": "피오르 디 라테, 훈제 프로볼라 치즈, 고르곤졸라 돌체 DOP, 그라나 파다노 DOP 슈레드, 엑스트라 버진 올리브오일, 바질"
     },
     "capricciosa-special": {
-      "name": "Capricciosa Special",
+      "name": "카프리초사 스페셜",
       "desc": "홀토마토, 피오르 디 라테, 숯불에 구운 고급 코토 햄, 올리브유에 절인 아티초크, 새송이버섯, 타지아스카 올리브, 엑스트라 버진 올리브오일, 바질"
     },
     "diavola": {
@@ -487,14 +493,14 @@
       "name": "진토닉"
     },
     "prosecco-soligo": {
-      "name": "Prosecco DOC"
+      "name": "프로세코 DOC"
     },
     "pecorino-terre-chieti": {
       "name": "페코리노 테레 디 키에티",
       "desc": "트라투로 스피넬리, 아브루초주"
     },
     "picco-angelo-falanghina": {
-      "name": "Picco dell'Angelo Falanghina IGT"
+      "name": "피코 델란젤로 팔랑기나 IGT"
     },
     "primitivo-rosato": {
       "name": "프리미티보 로자토 풀리아 IGP",
@@ -505,7 +511,7 @@
       "desc": "트라투로 스피넬리, 아브루초주"
     },
     "vallone-negroamaro": {
-      "name": "Vallone Versante Negroamaro IGP"
+      "name": "발로네 베르산테 네그로아마로 IGP"
     },
     "lavazza-caffe": {
       "name": "라바짜 커피"

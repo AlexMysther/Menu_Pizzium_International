@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Razpoložljivost v realnem času",
+    "consentBody": "Da vam takoj pokažemo, ali je jed razprodana ali jo priporoča kuhar, se ta stran poveže z Google Firebase: vaš brskalnik bo Googlu poslal vaš naslov IP. Če zavrnete, meni deluje normalno.",
+    "consentAccept": "Sprejmi",
+    "consentDecline": "Zavrni",
+    "consentLearnMore": "Več informacij",
+    "privacyLinkLabel": "Zasebnost in privolitev",
     "orderCancel": "Prekliči",
     "orderAdd": "Dodaj",
     "orderRemove": "Odstrani",

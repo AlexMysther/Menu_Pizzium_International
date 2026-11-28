@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Наявність у реальному часі",
+    "consentBody": "Щоб одразу показувати, чи страва закінчилася або її рекомендує шеф-кухар, цей сайт підключається до Google Firebase: ваш браузер надішле вашу IP-адресу в Google. Якщо ви відмовитеся, меню все одно працюватиме як звичайно.",
+    "consentAccept": "Прийняти",
+    "consentDecline": "Відхилити",
+    "consentLearnMore": "Докладніше",
+    "privacyLinkLabel": "Конфіденційність і згода",
     "orderCancel": "Скасувати",
     "orderAdd": "Додати",
     "orderRemove": "Прибрати",
@@ -336,7 +342,7 @@
       "desc": "Очищені томати, фіор ді латте, посипка з сиру Грана Падано DOP, оливкова олія екстра вергін, базилік"
     },
     "margherita-wurstel": {
-      "name": "Margherita Würstel",
+      "name": "Маргарита з вюрстелем",
       "desc": "Очищені томати, фіор ді латте, вюрстель, оливкова олія екстра вергін, базилік"
     },
     "margherita-vegana": {
@@ -360,7 +366,7 @@
       "desc": "Фіор ді латте, копчена провола, горгонзола дольче DOP, стружка сиру Грана Падано DOP, оливкова олія екстра вергін, базилік"
     },
     "capricciosa-special": {
-      "name": "Capricciosa Special",
+      "name": "Капрічоза Спешл",
       "desc": "Очищені томати, фіор ді латте, варена шинка високої якості на вугіллі, артишоки в олії, гриби кардончеллі, оливки таджаска, оливкова олія екстра вергін, базилік"
     },
     "diavola": {
@@ -452,7 +458,7 @@
       "desc": "Червоне пиво в бельгійському стилі, фруктове та пряне"
     },
     "ichnusa-non-filtrata": {
-      "name": "Ichnusa Non Filtrata",
+      "name": "Ichnusa Non Filtrata (нефільтроване)",
       "desc": "Фруктове, з хмільним ароматом"
     },
     "moretti-baffo-oro": {
@@ -472,7 +478,7 @@
       "name": "Кампарі Шприц"
     },
     "mondoro-hugo-spritz": {
-      "name": "Mondoro Hugo Spritz"
+      "name": "Mondoro Г'юго Шприц"
     },
     "americano-cocktail": {
       "name": "Американо"
@@ -487,14 +493,14 @@
       "name": "Джин-тонік"
     },
     "prosecco-soligo": {
-      "name": "Prosecco DOC"
+      "name": "Просекко DOC"
     },
     "pecorino-terre-chieti": {
       "name": "Пекоріно Терре ді К'єті",
       "desc": "Траттуро Спінеллі, Абруццо"
     },
     "picco-angelo-falanghina": {
-      "name": "Picco dell'Angelo Falanghina IGT"
+      "name": "Picco dell'Angelo Фалангіна IGT"
     },
     "primitivo-rosato": {
       "name": "Прімітіво Розато Апулія IGP",
@@ -505,7 +511,7 @@
       "desc": "Траттуро Спінеллі, Абруццо"
     },
     "vallone-negroamaro": {
-      "name": "Vallone Versante Negroamaro IGP"
+      "name": "Vallone Versante Негроамаро IGP"
     },
     "lavazza-caffe": {
       "name": "Кава Lavazza"

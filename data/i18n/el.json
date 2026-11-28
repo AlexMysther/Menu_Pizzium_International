@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Διαθεσιμότητα σε πραγματικό χρόνο",
+    "consentBody": "Για να σας δείχνουμε αμέσως αν ένα πιάτο έχει εξαντληθεί ή το προτείνει ο σεφ, αυτός ο ιστότοπος συνδέεται με το Google Firebase: το πρόγραμμα περιήγησής σας θα στείλει τη διεύθυνση IP σας στην Google. Αν αρνηθείτε, το μενού λειτουργεί κανονικά.",
+    "consentAccept": "Αποδοχή",
+    "consentDecline": "Απόρριψη",
+    "consentLearnMore": "Μάθετε περισσότερα",
+    "privacyLinkLabel": "Απόρρητο και συναίνεση",
     "orderCancel": "Ακύρωση",
     "orderAdd": "Προσθήκη",
     "orderRemove": "Αφαίρεση",
@@ -333,7 +339,7 @@
       "desc": "Ξεφλουδισμένες ντομάτες, φιόρ ντι λάτε, πασπαλισμένη με Grana Padano DOP, εξαιρετικό παρθένο ελαιόλαδο, βασιλικός"
     },
     "margherita-wurstel": {
-      "name": "Margherita Würstel",
+      "name": "Μαργαρίτα με βιούρστελ",
       "desc": "Ξεφλουδισμένες ντομάτες, φιόρ ντι λάτε, βιούρστελ, εξαιρετικό παρθένο ελαιόλαδο, βασιλικός"
     },
     "margherita-vegana": {
@@ -357,7 +363,7 @@
       "desc": "Φιόρ ντι λάτε, καπνιστή προβόλα, γκοργκοντζόλα ντόλτσε DOP, τρίμμα Grana Padano DOP, εξαιρετικό παρθένο ελαιόλαδο, βασιλικός"
     },
     "capricciosa-special": {
-      "name": "Capricciosa Special",
+      "name": "Καπριτσιόζα Σπέσιαλ",
       "desc": "Ξεφλουδισμένες ντομάτες, φιόρ ντι λάτε, ψητό στη σχάρα ξύλου βραστό χοιρομέρι υψηλής ποιότητας Lorenzi, αγκινάρες σε λάδι, μανιτάρια καρντονκέλι, ελιές ταγιάσκα, εξαιρετικό παρθένο ελαιόλαδο, βασιλικός"
     },
     "diavola": {
@@ -449,7 +455,7 @@
       "desc": "Κόκκινη μπύρα βελγικού στυλ, φρουτώδης και μπαχαρική"
     },
     "ichnusa-non-filtrata": {
-      "name": "Ichnusa Non Filtrata",
+      "name": "Ichnusa Non Filtrata (αφιλτράριστη)",
       "desc": "Φρουτώδης, με αρώματα λυκίσκου"
     },
     "moretti-baffo-oro": {
@@ -463,13 +469,13 @@
       "name": "Crodino XL"
     },
     "aperol-spritz": {
-      "name": "Aperol Spritz"
+      "name": "Απερόλ Σπριτζ"
     },
     "campari-spritz": {
-      "name": "Campari Spritz"
+      "name": "Καμπάρι Σπριτζ"
     },
     "mondoro-hugo-spritz": {
-      "name": "Mondoro Hugo Spritz"
+      "name": "Mondoro Χιούγκο Σπριτζ"
     },
     "americano-cocktail": {
       "name": "Αμερικάνο"
@@ -484,14 +490,14 @@
       "name": "Τζιν Τόνικ"
     },
     "prosecco-soligo": {
-      "name": "Prosecco DOC"
+      "name": "Προσέκο DOC"
     },
     "pecorino-terre-chieti": {
       "name": "Πεκορίνο Τέρε ντι Κιέτι",
       "desc": "Tratturo Spinelli, Αμπρούτσο"
     },
     "picco-angelo-falanghina": {
-      "name": "Picco dell'Angelo Falanghina IGT"
+      "name": "Picco dell'Angelo Φαλανγκίνα IGT"
     },
     "primitivo-rosato": {
       "name": "Πριμιτίβο Ροζάτο Απουλία IGP",
@@ -502,7 +508,7 @@
       "desc": "Tratturo Spinelli, Αμπρούτσο"
     },
     "vallone-negroamaro": {
-      "name": "Vallone Versante Negroamaro IGP"
+      "name": "Vallone Versante Νεγκροαμάρο IGP"
     },
     "lavazza-caffe": {
       "name": "Καφές Lavazza"

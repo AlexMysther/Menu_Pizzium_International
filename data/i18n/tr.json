@@ -1,5 +1,11 @@
 {
   "ui": {
+    "consentTitle": "Anlık stok durumu",
+    "consentBody": "Bir yemeğin tükenip tükenmediğini veya şefin önerisi olup olmadığını hemen gösterebilmek için bu site Google Firebase'e bağlanır: tarayıcınız IP adresinizi Google'a gönderir. Reddederseniz menü yine normal şekilde çalışır.",
+    "consentAccept": "Kabul et",
+    "consentDecline": "Reddet",
+    "consentLearnMore": "Daha fazla bilgi",
+    "privacyLinkLabel": "Gizlilik ve onay",
     "orderCancel": "Vazgeç",
     "orderAdd": "Ekle",
     "orderRemove": "Çıkar",
