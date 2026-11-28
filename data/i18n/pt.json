@@ -6,8 +6,6 @@
     "orderTitle": "O meu pedido",
     "orderView": "Ver pedido",
     "orderShowWaiter": "Mostre este pedido ao funcionário",
-    "orderTotal": "Total",
-    "orderTotalNote": "Indicativo, couvert não incluído",
     "orderClear": "Esvaziar pedido",
     "orderClearConfirm": "Esvaziar o pedido?",
     "orderEmpty": "O seu pedido está vazio. Toque em «Adicionar» num prato para o incluir.",

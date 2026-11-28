@@ -6,8 +6,6 @@
     "orderTitle": "My order",
     "orderView": "View order",
     "orderShowWaiter": "Show this screen to your waiter",
-    "orderTotal": "Total",
-    "orderTotalNote": "Approximate, cover charge not included",
     "orderClear": "Clear order",
     "orderClearConfirm": "Clear your order?",
     "orderEmpty": "Your order is empty. Tap “Add” on a dish to include it.",

@@ -6,8 +6,6 @@
     "orderTitle": "Rendelésem",
     "orderView": "Rendelés megtekintése",
     "orderShowWaiter": "Mutassa meg ezt a képernyőt a pincérnek",
-    "orderTotal": "Összesen",
-    "orderTotalNote": "Tájékoztató jellegű, terítékdíj nélkül",
     "orderClear": "Rendelés törlése",
     "orderClearConfirm": "Törli a rendelést?",
     "orderEmpty": "A rendelése üres. Koppintson a „Hozzáadás” gombra egy ételnél.",

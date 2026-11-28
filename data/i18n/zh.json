@@ -6,8 +6,6 @@
     "orderTitle": "我的点单",
     "orderView": "查看点单",
     "orderShowWaiter": "请将此页面出示给服务员",
-    "orderTotal": "合计",
-    "orderTotalNote": "仅供参考，不含餐位费",
     "orderClear": "清空点单",
     "orderClearConfirm": "要清空点单吗？",
     "orderEmpty": "您的点单是空的。点按菜品上的“添加”即可加入。",

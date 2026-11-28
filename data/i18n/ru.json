@@ -6,8 +6,6 @@
     "orderTitle": "Мой заказ",
     "orderView": "Посмотреть заказ",
     "orderShowWaiter": "Покажите этот экран официанту",
-    "orderTotal": "Итого",
-    "orderTotalNote": "Ориентировочно, без платы за обслуживание",
     "orderClear": "Очистить заказ",
     "orderClearConfirm": "Очистить заказ?",
     "orderEmpty": "Ваш заказ пуст. Нажмите «Добавить» у блюда.",

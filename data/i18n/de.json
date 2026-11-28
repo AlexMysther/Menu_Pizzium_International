@@ -6,8 +6,6 @@
     "orderTitle": "Meine Bestellung",
     "orderView": "Bestellung ansehen",
     "orderShowWaiter": "Zeigen Sie diesen Bildschirm dem Kellner",
-    "orderTotal": "Gesamt",
-    "orderTotalNote": "Richtwert, ohne Gedeck",
     "orderClear": "Bestellung leeren",
     "orderClearConfirm": "Bestellung leeren?",
     "orderEmpty": "Ihre Bestellung ist leer. Tippen Sie bei einem Gericht auf „Hinzufügen“.",

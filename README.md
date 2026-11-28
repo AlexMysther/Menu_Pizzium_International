@@ -136,9 +136,10 @@ Per questo `js/consent.js` mostra un banner alla prima visita (testo in `ui.cons
 Su ogni piatto c'è il pulsante **Aggiungi** (poi **− n +**): il cliente compone la sua lista mentre sfoglia il menu con le foto, e dalla barra in basso apre la schermata **Il mio ordine** da mostrare al cameriere, che lo segna sul palmare. Non c'è pagamento e non viene inviato niente: l'ordine resta in `localStorage` sul telefono del cliente e si cancella da solo dopo 4 ore (vedi `js/order.js`).
 
 - La schermata dell'ordine la legge il cameriere: nomi dei piatti e portate in **italiano**, scritti grandi, con sotto la traduzione nella lingua del cliente.
+- Nessun prezzo né totale nell'ordine e nella barra in basso, apposta: il cliente non deve sentirsi sotto pressione mentre sceglie (i prezzi restano nel menu).
 - I piatti con più formati (birre 20/40cl, vini calice/bottiglia) chiedono il formato quando si aggiungono.
 - Alle pizze si propone il **cornicione ripieno di ricotta** (+ € 2,00), tranne a quelle vegane o senza lattosio (in automatico, dai `tags`) e a quelle con `"noCrustOption": true` in `items.json` (es. Piemonte, che il cornicione ripieno ce l'ha già, e il calzone).
-- Un piatto esaurito già nell'ordine compare barrato con "Esaurito" e non conta nel totale (solo se Firebase è attivo, cioè dopo il consenso).
+- Un piatto esaurito già nell'ordine compare barrato con "Esaurito" (solo se Firebase è attivo, cioè dopo il consenso).
 - I testi stanno nei file lingua (`ui.order*`).
 
 ## Lingue attualmente incluse

@@ -9,7 +9,9 @@
  *
  * La schermata dell'ordine la legge il cameriere: i nomi dei piatti e le
  * portate sono in italiano, scritti grandi; sotto, più piccola, la
- * traduzione nella lingua del cliente.
+ * traduzione nella lingua del cliente. Niente prezzi né totale, né qui né
+ * nella barra in basso: il cliente non deve sentirsi sotto pressione
+ * mentre sceglie (i prezzi restano nel menu).
  *
  * Dipende da app.js (state, tr, variantLabel, LiveMenu...), che lo usa
  * solo dopo aver caricato il menu.
@@ -135,7 +137,6 @@ const OrderUI = (() => {
       bar: document.getElementById('orderBar'),
       barCount: document.getElementById('orderBarCount'),
       barLabel: document.getElementById('orderBarLabel'),
-      barTotal: document.getElementById('orderBarTotal'),
       orderSheet: document.getElementById('orderSheet'),
       orderTitle: document.getElementById('orderSheetTitleText'),
       orderClose: document.getElementById('orderSheetClose'),
@@ -166,31 +167,12 @@ const OrderUI = (() => {
     return state.items.find(it => it.id === id);
   }
 
-  function variantOf(item, label) {
-    return (item.variants || []).find(v => v.label === label);
-  }
-
-  function unitPrice(item, line) {
-    const v = line.variant ? variantOf(item, line.variant) : null;
-    let price = parseFloat(v ? v.price : item.price) || 0;
-    if (line.ricotta) price += RICOTTA_PRICE;
-    return price;
-  }
-
   function money(n) {
     return `€ ${n.toFixed(2)}`;
   }
 
   function isSoldOut(itemId) {
     return typeof LiveMenu !== 'undefined' && LiveMenu.isSoldOut(itemId);
-  }
-
-  function total() {
-    return Order.getLines().reduce((sum, line) => {
-      const item = itemById(line.itemId);
-      if (!item || isSoldOut(item.id)) return sum;
-      return sum + unitPrice(item, line) * line.qty;
-    }, 0);
   }
 
   function dishName(item, dict = state.dict) {
@@ -340,7 +322,6 @@ const OrderUI = (() => {
     ui.bar.hidden = count === 0;
     ui.barCount.textContent = count;
     ui.barLabel.textContent = tr('ui.orderView');
-    ui.barTotal.textContent = money(total());
     // Un piccolo saltello quando si aggiunge un piatto: il cliente vede
     // dove è finito.
     if (lastCount !== null && count > lastCount && !Sheet.prefersReducedMotion()) {
@@ -413,20 +394,6 @@ const OrderUI = (() => {
       list.appendChild(renderLine(line, item, showSub));
     });
 
-    const totalRow = document.createElement('div');
-    totalRow.className = 'order-total';
-    const totalLabel = document.createElement('span');
-    totalLabel.textContent = tr('ui.orderTotal');
-    const totalValue = document.createElement('strong');
-    totalValue.textContent = money(total());
-    totalRow.append(totalLabel, totalValue);
-    body.appendChild(totalRow);
-
-    const note = document.createElement('p');
-    note.className = 'order-total-note';
-    note.textContent = tr('ui.orderTotalNote');
-    body.appendChild(note);
-
     const clear = document.createElement('button');
     clear.type = 'button';
     clear.className = 'order-clear';
@@ -488,10 +455,6 @@ const OrderUI = (() => {
 
     const side = document.createElement('div');
     side.className = 'order-line-side';
-    const price = document.createElement('span');
-    price.className = 'order-line-price';
-    price.textContent = money(unitPrice(item, line) * line.qty);
-    side.appendChild(price);
 
     const stepper = document.createElement('div');
     stepper.className = 'order-ctrl order-ctrl--active order-ctrl--small';

@@ -6,8 +6,6 @@
     "orderTitle": "Comanda mea",
     "orderView": "Vezi comanda",
     "orderShowWaiter": "Arată acest ecran ospătarului",
-    "orderTotal": "Total",
-    "orderTotalNote": "Orientativ, fără taxa de serviciu",
     "orderClear": "Golește comanda",
     "orderClearConfirm": "Golești comanda?",
     "orderEmpty": "Comanda ta este goală. Atinge „Adaugă” la un preparat.",

@@ -6,8 +6,6 @@
     "orderTitle": "내 주문",
     "orderView": "주문 보기",
     "orderShowWaiter": "이 화면을 직원에게 보여 주세요",
-    "orderTotal": "합계",
-    "orderTotalNote": "참고용이며 자릿세는 포함되지 않습니다",
     "orderClear": "주문 비우기",
     "orderClearConfirm": "주문을 비우시겠습니까?",
     "orderEmpty": "주문이 비어 있습니다. 요리의 '추가'를 눌러 담으세요.",

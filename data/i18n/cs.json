@@ -6,8 +6,6 @@
     "orderTitle": "Moje objednávka",
     "orderView": "Zobrazit objednávku",
     "orderShowWaiter": "Ukažte tuto obrazovku obsluze",
-    "orderTotal": "Celkem",
-    "orderTotalNote": "Orientačně, bez kuvertu",
     "orderClear": "Vyprázdnit objednávku",
     "orderClearConfirm": "Vyprázdnit objednávku?",
     "orderEmpty": "Vaše objednávka je prázdná. U jídla klepněte na „Přidat“.",

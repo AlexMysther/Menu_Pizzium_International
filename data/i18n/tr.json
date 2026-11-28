@@ -6,8 +6,6 @@
     "orderTitle": "Siparişim",
     "orderView": "Siparişi gör",
     "orderShowWaiter": "Bu ekranı garsona gösterin",
-    "orderTotal": "Toplam",
-    "orderTotalNote": "Yaklaşık, kuver ücreti hariç",
     "orderClear": "Siparişi temizle",
     "orderClearConfirm": "Sipariş temizlensin mi?",
     "orderEmpty": "Siparişiniz boş. Bir yemeğin üzerindeki “Ekle”ye dokunun.",
