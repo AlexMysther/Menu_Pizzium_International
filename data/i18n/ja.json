@@ -411,31 +411,31 @@
       "desc": "ダークチョコレートとアーモンドのカプレーゼケーキ"
     },
     "acqua-naturale": {
-      "name": "ナチュラルウォーター Electa"
+      "name": "ナチュラルウォーター エレクタ"
     },
     "acqua-frizzante": {
-      "name": "スパークリングウォーター Maxima"
+      "name": "スパークリングウォーター マッシマ"
     },
     "coca-cola": {
-      "name": "Coca-Cola"
+      "name": "コカ・コーラ"
     },
     "coca-cola-zero": {
-      "name": "Coca-Cola Zero"
+      "name": "コカ・コーラ ゼロ"
     },
     "coca-cola-zero-zero": {
       "name": "コカ・コーラ ゼロシュガー・ゼロカフェイン"
     },
     "fanta": {
-      "name": "Fanta"
+      "name": "ファンタ"
     },
     "sprite": {
-      "name": "Sprite"
+      "name": "スプライト"
     },
     "estathe-limone": {
-      "name": "Estathé レモン"
+      "name": "エスタテ レモン"
     },
     "estathe-pesca": {
-      "name": "Estathé ピーチ"
+      "name": "エスタテ ピーチ"
     },
     "bibita-lurisia": {
       "name": "ルリジア社のソフトドリンク",
@@ -462,7 +462,7 @@
       "desc": "フルーティーでホップの香り豊か"
     },
     "moretti-baffo-oro": {
-      "name": "Moretti Baffo d'Oro",
+      "name": "モレッティ・バッフォ・ドーロ",
       "desc": "淡色で爽やかな味わい"
     },
     "heineken-00": {
@@ -529,7 +529,7 @@
       "name": "リモンチェッロ／ミルト"
     },
     "grappa": {
-      "name": "グラッパ Castagner (Morbida / Barrique)"
+      "name": "グラッパ カスタニェール（モルビダ／バリック）"
     },
     "amaro": {
       "name": "アマーロ"

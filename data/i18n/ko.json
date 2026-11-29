@@ -411,31 +411,31 @@
       "desc": "다크 초콜릿과 아몬드를 넣은 카프레제 케이크"
     },
     "acqua-naturale": {
-      "name": "생수 Electa"
+      "name": "생수 엘렉타"
     },
     "acqua-frizzante": {
-      "name": "탄산수 Maxima"
+      "name": "탄산수 막시마"
     },
     "coca-cola": {
-      "name": "Coca-Cola"
+      "name": "코카콜라"
     },
     "coca-cola-zero": {
-      "name": "Coca-Cola Zero"
+      "name": "코카콜라 제로"
     },
     "coca-cola-zero-zero": {
       "name": "코카콜라 제로슈거 제로카페인"
     },
     "fanta": {
-      "name": "Fanta"
+      "name": "환타"
     },
     "sprite": {
-      "name": "Sprite"
+      "name": "스프라이트"
     },
     "estathe-limone": {
-      "name": "Estathé 레몬"
+      "name": "에스타테 레몬"
     },
     "estathe-pesca": {
-      "name": "Estathé 복숭아"
+      "name": "에스타테 복숭아"
     },
     "bibita-lurisia": {
       "name": "루리시아 음료",
@@ -462,7 +462,7 @@
       "desc": "홉 향이 풍부한 과일향 맥주"
     },
     "moretti-baffo-oro": {
-      "name": "Moretti Baffo d'Oro",
+      "name": "모레티 바포 도로",
       "desc": "가볍고 상쾌한 맛"
     },
     "heineken-00": {
@@ -529,7 +529,7 @@
       "name": "리몬첼로／미르토"
     },
     "grappa": {
-      "name": "그라파 Castagner (Morbida / Barrique)"
+      "name": "그라파 카스타녜르(모르비다 / 바리크)"
     },
     "amaro": {
       "name": "아마로"
